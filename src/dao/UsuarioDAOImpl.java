@@ -14,12 +14,13 @@ import java.util.List;
 // El registro de un Cliente o Empleado usa transacción manual
 // para insertar en 'usuarios' y en la tabla hija de forma atómica.
 
-public class UsuarioDAOImpl {
+public class UsuarioDAOImpl implements UsuarioDAO {
 
     // INSERT con transacción manual (usuarios + clientes/empleados a la vez)
     // Registra un Cliente en dos tablas de forma atómica.
     // Si falla cualquier INSERT se hace rollback completo.
 
+    @Override
     public boolean insertarCliente(Cliente cliente) {
         String sqlUsuario = "INSERT INTO usuarios (username, password, email, nombre, apellidos, dni, rol) "
                 + "VALUES (?, ?, ?, ?, ?, ?, ?)";
@@ -82,6 +83,7 @@ public class UsuarioDAOImpl {
     // Registra un Empleado en dos tablas de forma atómica.
     // Si falla cualquier INSERT se hace rollback completo.
 
+    @Override
     public boolean insertarEmpleado(Empleado empleado) {
         String sqlUsuario = "INSERT INTO usuarios (username, password, email, nombre, apellidos, dni, rol) " +
                 "VALUES (?, ?, ?, ?, ?, ?, ?)";
@@ -145,6 +147,7 @@ public class UsuarioDAOImpl {
     // Devuelve el Usuario si las credenciales son correctas, null si no existe.
     // La comparación de password se hace en SQL.
 
+    @Override
     public Usuario login(String username, String password){
             String sql = "SELECT id, username, password, email, nombre, apellidos, dni, rol " +
                         "FROM usuarios WHERE username = ? AND password = ?";
@@ -171,6 +174,7 @@ public class UsuarioDAOImpl {
     // SELECT POR ID
     // Devuelve un usuario por su id, o null si no existe
 
+    @Override
     public Usuario buscarPorId(int id) {
         String sql = "SELECT id, username, password, email, nombre, apellidos, dni, rol " +
                 "FROM usuarios WHERE id = ?";
@@ -195,6 +199,7 @@ public class UsuarioDAOImpl {
     // SELECT TODOS
     // Devuelve la lista completa de usuarios registrados
 
+    @Override
     public List<Usuario> listarTodos() {
         String sql = "SELECT id, username, password, email, nombre, apellidos, dni, rol " +
                 "FROM usuarios";
@@ -217,6 +222,7 @@ public class UsuarioDAOImpl {
     // Actualiza los datos comunes de un usuario (no cambia el rol ni la password
     // aquí).
 
+    @Override
     public boolean actualizar(Usuario usuario) {
         String sql = "UPDATE usuarios SET username = ?, email = ?, nombre = ?, " +
                 "apellidos = ?, dni = ? WHERE id = ?";
@@ -241,6 +247,7 @@ public class UsuarioDAOImpl {
     // DELETE
     // Elimina un usuario por id. El CASCADE en BD borra también clientes/empleados.
 
+    @Override
     public boolean eliminar(int id) {
         String sql = "DELETE FROM usuarios WHERE id = ?";
 

@@ -11,12 +11,13 @@ import java.util.List;
  // DAO para la entidad Chandal.
  // Operaciones CRUD completas sobre la tabla 'chandales'.
               
-public class ChandalDAOImpl {
+public class ChandalDAOImpl implements ChandalDAO {
 
     // INSERT
     // Inserta un chándal nuevo y asigna el id generado al objeto.
     // Devuelve true si la inserción fue correcta.
 
+    @Override
     public boolean insertar(Chandal chandal) {
         String sql = "INSERT INTO chandales (equipo, temporada, talla, tipo, incluye_chaqueta, incluye_pantalon, precio, stock_disponible) " +
                      "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
@@ -50,6 +51,7 @@ public class ChandalDAOImpl {
     // SELECT por id
     // Devuelve un Chandal por su id, o null si no existe.
 
+    @Override
     public Chandal buscarPorId(int id) {
         String sql = "SELECT id, equipo, temporada, talla, tipo, incluye_chaqueta, incluye_pantalon, precio, stock_disponible " +
                      "FROM chandales WHERE id = ?";
@@ -74,6 +76,7 @@ public class ChandalDAOImpl {
     // SELECT todos
     // Devuelve la lista completa de chándales disponibles.
 
+    @Override
     public List<Chandal> listarTodos() {
         String sql = "SELECT id, equipo, temporada, talla, tipo, incluye_chaqueta, incluye_pantalon, precio, stock_disponible " +
                      "FROM chandales";
@@ -95,6 +98,7 @@ public class ChandalDAOImpl {
     // SELECT CON FILTRO POR TIPO 
     // Devuelve chándales filtrados por tipo: "ENTRENAMIENTO" o "CASUAL".
 
+    @Override
     public List<Chandal> listarPorTipo(String tipo) {
         String sql = "SELECT id, equipo, temporada, talla, tipo, incluye_chaqueta, incluye_pantalon, precio, stock_disponible " +
                      "FROM chandales WHERE tipo = ?";
@@ -121,6 +125,7 @@ public class ChandalDAOImpl {
     // Actualiza todos los campos de un chándal existente.
     // Devuelve true si se modificó alguna fila.
 
+    @Override
     public boolean actualizar(Chandal chandal) {
         String sql = "UPDATE chandales SET equipo = ?, temporada = ?, talla = ?, tipo = ?, " +
                      "incluye_chaqueta = ?, incluye_pantalon = ?, precio = ?, stock_disponible = ? " +
@@ -150,6 +155,7 @@ public class ChandalDAOImpl {
     // UPDATE solo stock
     // Actualiza únicamente el stock de un chándal.
 
+    @Override
     public boolean actualizarStock(int id, int nuevoStock) {
         String sql = "UPDATE chandales SET stock_disponible = ? WHERE id = ?";
 
@@ -169,6 +175,7 @@ public class ChandalDAOImpl {
     // DELETE
     // Elimina un chándal por su id.
 
+    @Override
     public boolean eliminar(int id) {
         String sql = "DELETE FROM chandales WHERE id = ?";
 

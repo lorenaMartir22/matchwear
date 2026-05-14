@@ -1,5 +1,8 @@
 package dao;
 
+import dto.ClienteResumenDTO;
+import dto.LineaPedidoDetalleDTO;
+import dto.PedidoDetalleDTO;
 import model.LineaPedido;
 import model.Pedido;
 import java.util.List;

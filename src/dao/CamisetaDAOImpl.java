@@ -10,13 +10,14 @@ import java.util.List;
 // DAO para la entidad Camiseta.
 // Operaciones CRUD completas sobre la tabla 'camisetas'.
 
-public class CamisetaDAOImpl {
+public class CamisetaDAOImpl implements CamisetaDAO {
     
     // INSERT
     
     // Inserta una camiseta nueva y asigna el id generado al objeto.
     // Devuelve true si la inserción fue correcta.
 
+    @Override
     public boolean insertar(Camiseta camiseta){
 
         String sql = "INSERT INTO camisetas (equipo, temporada, talla, dorsal_nombre, precio, stock_disponible) " +
@@ -48,6 +49,7 @@ public class CamisetaDAOImpl {
     // SELECT POR ID
     // Devuelve una Camiseta por su id, o null si no existe.
     
+    @Override
     public Camiseta buscarPorId(int id){
 
         String sql = "SELECT id, equipo, temporada, talla, dorsal_nombre, precio, stock_disponible " +
@@ -73,6 +75,7 @@ public class CamisetaDAOImpl {
     // SELECT TODOS
     // Devuelve la lista completa de camisetas disponibles.
 
+    @Override
     public List<Camiseta> listarTodas(){
 
         String sql = "SELECT id, equipo, temporada, talla, dorsal_nombre, precio, stock_disponible " +
@@ -94,6 +97,7 @@ public class CamisetaDAOImpl {
     // Actualiza todos los campos de una camiseta existente.
     // Devuelve true si se modificó alguna fila.
 
+    @Override
     public boolean actualizar(Camiseta camiseta){
 
         String sql = "UPDATE camisetas SET equipo = ?, temporada = ?, talla = ?, " +
@@ -122,6 +126,7 @@ public class CamisetaDAOImpl {
     // Actualiza únicamente el stock de una camiseta.
     // Útil al procesar un pedido sin tocar el resto de datos.
 
+    @Override
     public boolean actualizarStock(int id, int nuevoStock) {
         String sql = "UPDATE camisetas SET stock_disponible = ? WHERE id = ?";
 
@@ -143,6 +148,7 @@ public class CamisetaDAOImpl {
     // Elimina una camiseta por su id.
     // Devuelve true si se eliminó alguna fila.
 
+    @Override
     public boolean eliminar(int id){
 
         String sql = "DELETE FROM camisetas WHERE id = ?";
@@ -156,6 +162,28 @@ public class CamisetaDAOImpl {
             System.err.println("Error en eliminar camiseta: " + e.getMessage());
             return false;
         }
+    }
+
+    @Override
+    public List<Camiseta> buscarPorEquipo(String equipo) {
+        String sql = "SELECT id, equipo, temporada, talla, dorsal_nombre, precio, stock_disponible " +
+                "FROM camisetas WHERE equipo LIKE ?";
+        List<Camiseta> lista = new ArrayList<>();
+
+        try (Connection con = ConexionDB.conectar(); PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, "%" + equipo + "%");
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    lista.add(mapearCamiseta(rs));
+                }
+            }
+
+        } catch (SQLException e) {
+            System.err.println("Error en buscarPorEquipo camiseta: " + e.getMessage());
+        }
+        return lista;
     }
 
     // AUXILIAR: MAPEA UN RESULTSET A UN OBJETO CAMISETA

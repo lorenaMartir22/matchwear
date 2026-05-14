@@ -12,13 +12,14 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-public class PedidoDAOImpl {
+public class PedidoDAOImpl implements PedidoDAO {
 
     // INSERT con transacción: pedido + todas sus líneas de forma atómica
     // Crea un pedido completo con todas sus líneas.
     // Si cualquier INSERT falla se hace rollback de todo.
     // Devuelve true si todo fue correcto.
 
+    @Override
     public boolean insertarPedidoCompleto(Pedido pedido, List<LineaPedido> lineas) {
         String sqlPedido = "INSERT INTO pedidos (id_cliente, fecha_compra, precio_total) " +
                 "VALUES (?, ?, ?)";
@@ -89,6 +90,7 @@ public class PedidoDAOImpl {
     // tipo de producto y descripción del artículo en cada línea.
     // Usa UNION para unir camisetas y chándales en un solo resultado.
 
+    @Override
     public List<PedidoDetalleDTO> listarConDetalle() {
         String sql = "SELECT p.id AS id_pedido, " +
                 "       CONCAT(u.nombre, ' ', u.apellidos) AS nombre_cliente, " +
@@ -124,6 +126,7 @@ public class PedidoDAOImpl {
     // SELECT: pedidos de un cliente concreto
     // Devuelve todos los pedidos (cabecera) de un cliente por su id
 
+    @Override
     public List<Pedido> listarPorCliente(int idCliente) {
         String sql = "SELECT id, id_cliente, fecha_compra, precio_total " +
                 "FROM pedidos WHERE id_cliente = ? ORDER BY fecha_compra DESC";
@@ -149,6 +152,7 @@ public class PedidoDAOImpl {
     // SELECT: líneas de un pedido concreto
     // Devuelve todas las líneas de detalle de un pedido por su id.
 
+    @Override
     public List<LineaPedidoDetalleDTO> listarLineasConDetalle(int idPedido) {
     String sql =
         "SELECT lp.id, lp.id_pedido, lp.tipo_producto, lp.id_producto, " +
@@ -199,7 +203,8 @@ public class PedidoDAOImpl {
     return lista;
 }
 
-public List<ClienteResumenDTO> listarClientesResumen() {
+    @Override
+    public List<ClienteResumenDTO> listarClientesResumen() {
     String sql =
         "SELECT u.id, CONCAT(u.nombre, ' ', u.apellidos) AS nombre_completo, " +
         "       u.dni, u.email, " +
@@ -230,6 +235,45 @@ public List<ClienteResumenDTO> listarClientesResumen() {
     }
     return lista;
 }
+
+    @Override
+    public List<LineaPedido> listarLineasDePedido(int idPedido) {
+        String sql = "SELECT id, id_pedido, tipo_producto, id_producto, cantidad, precio_unidad, subtotal " +
+                "FROM lineas_pedido WHERE id_pedido = ?";
+        List<LineaPedido> lista = new ArrayList<>();
+
+        try (Connection con = ConexionDB.conectar();
+                PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setInt(1, idPedido);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    lista.add(mapearLinea(rs));
+                }
+            }
+
+        } catch (SQLException e) {
+            System.err.println("Error en listarLineasDePedido: " + e.getMessage());
+        }
+        return lista;
+    }
+
+    @Override
+    public boolean eliminar(int id) {
+        String sql = "DELETE FROM pedidos WHERE id = ?";
+
+        try (Connection con = ConexionDB.conectar();
+                PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setInt(1, id);
+            return ps.executeUpdate() > 0;
+
+        } catch (SQLException e) {
+            System.err.println("Error en eliminar pedido: " + e.getMessage());
+            return false;
+        }
+    }
 
     // MÉTODOS AUXILIARES
 
