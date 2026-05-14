@@ -8,10 +8,14 @@ import java.util.List;
 // LA IMPLEMENTACIÓN DEBE RESPETAR ESTOS MÉTODOS
 
 public interface PedidoDAO {
-    
+
     boolean insertarPedidoCompleto(Pedido pedido, List<LineaPedido> lineas);
 
-    List<String[]> listarConDetalle();
+    List<PedidoDetalleDTO> listarConDetalle();
+
+    List<LineaPedidoDetalleDTO> listarLineasConDetalle(int idPedido);
+
+    List<ClienteResumenDTO> listarClientesResumen();
 
     List<Pedido> listarPorCliente(int idCliente);
 
