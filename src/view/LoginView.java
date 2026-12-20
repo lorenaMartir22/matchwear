@@ -11,7 +11,7 @@ import view.ui.Tema;
 import javax.swing.*;
 import java.awt.*;
 
-// Ventana de Login de Dorsal.
+// Ventana de Login de Kitroom.
 // Izquierda: panel de marca. Derecha: formulario de acceso.
 // La lógica de validación la gestiona LoginController.
 
@@ -30,7 +30,7 @@ public class LoginView extends JFrame {
     }
 
     private void initComponentes() {
-        setTitle("Dorsal: iniciar sesión");
+        setTitle("Kitroom: iniciar sesión");
         setIconImage(Iconos.imagenLogo(64));
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(880, 540);
@@ -44,44 +44,29 @@ public class LoginView extends JFrame {
         setVisible(true);
     }
 
-    // Panel izquierdo con la identidad de la tienda
+    // Panel izquierdo: un campo de fútbol visto desde arriba con la marca en el círculo central
     private JPanel crearPanelMarca() {
-        JPanel marca = new Paneles.Panel(new GridBagLayout(), Paneles.Fondo.LATERAL) {
-            @Override
-            protected void paintComponent(Graphics g) {
-                super.paintComponent(g);
-                // Un gran "10" de fondo, como el dorsal en la espalda de una camiseta
-                Graphics2D g2 = (Graphics2D) g.create();
-                g2.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
-                g2.setFont(Tema.fuente(Font.BOLD, 340));
-                g2.setColor(new Color(255, 255, 255, 14));
-                FontMetrics fm = g2.getFontMetrics();
-                g2.drawString("10", getWidth() - fm.stringWidth("10") + 40, getHeight() + 60);
-                g2.dispose();
-            }
-        };
-        marca.setBorder(BorderFactory.createEmptyBorder(48, 48, 48, 48));
+        JPanel marca = new Paneles.Panel(new GridBagLayout(), Paneles.Fondo.LATERAL)
+            .conCesped(Paneles.Lineas.CAMPO_COMPLETO);
 
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.gridx = 0;
-        gbc.anchor = GridBagConstraints.WEST;
-        gbc.fill = GridBagConstraints.HORIZONTAL;
-        gbc.weightx = 1;
+        gbc.anchor = GridBagConstraints.CENTER;
 
-        JLabel logo = Iconos.marca(44, 30, Color.WHITE);
-        gbc.insets = new Insets(0, 0, 18, 0);
+        JLabel logo = new JLabel(Iconos.logo(64));
+        gbc.insets = new Insets(0, 0, 4, 0);
         marca.add(logo, gbc);
 
-        JLabel lema = new Paneles.Texto(
-            "<html>Camisetas, chándales y pedidos<br>de tu tienda, en un solo vestuario.</html>",
-            Estilo.LATERAL_SUAVE);
-        lema.setFont(Tema.fuente(Font.PLAIN, 16));
+        JLabel nombre = new JLabel("Kitroom");
+        nombre.setFont(Tema.display(44));
+        nombre.setForeground(Color.WHITE);
+        gbc.insets = new Insets(0, 0, 2, 0);
+        marca.add(nombre, gbc);
+
+        JLabel lema = new Paneles.Texto("Todo el material del club, en su sitio.", Estilo.LATERAL_SUAVE);
+        lema.setFont(Tema.displayMedio(17));
         gbc.insets = new Insets(0, 0, 0, 0);
         marca.add(lema, gbc);
-
-        // Empuja el contenido hacia arriba
-        gbc.weighty = 1;
-        marca.add(Box.createVerticalGlue(), gbc);
         return marca;
     }
 
@@ -99,7 +84,7 @@ public class LoginView extends JFrame {
         gbc.insets = new Insets(0, 0, 4, 0);
         form.add(new Paneles.Texto("Iniciar sesión", Estilo.TITULO), gbc);
         gbc.insets = new Insets(0, 0, 26, 0);
-        form.add(new Paneles.Texto("Entra con tu usuario de la tienda.", Estilo.SUAVE), gbc);
+        form.add(new Paneles.Texto("Entra con tu usuario para abrir el vestuario.", Estilo.SUAVE), gbc);
 
         gbc.insets = new Insets(0, 0, 6, 0);
         form.add(new Paneles.Texto("Usuario", Estilo.ETIQUETA), gbc);

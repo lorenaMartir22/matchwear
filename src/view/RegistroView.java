@@ -11,7 +11,7 @@ import javax.swing.*;
 import java.awt.*;
 
 
- // Ventana de Registro de Dorsal.
+ // Ventana de Registro de Kitroom.
  // Muestra u oculta campos según el rol seleccionado.
  // La lógica de inserción la gestiona RegistroController.
 
@@ -51,7 +51,7 @@ public class RegistroView extends JFrame {
     }
 
     private void initComponentes() {
-        setTitle("Dorsal: crear cuenta");
+        setTitle("Kitroom: crear cuenta");
         setIconImage(Iconos.imagenLogo(64));
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setSize(680, 720);

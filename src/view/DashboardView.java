@@ -13,7 +13,7 @@ import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 
 /*
- * Ventana principal de Dorsal.
+ * Ventana principal de Kitroom.
  * Estructura:
  *   - JMenuBar:       sesión y tema (claro / oscuro)
  *   - Barra lateral:  marca, módulos y usuario conectado
@@ -43,6 +43,7 @@ public class DashboardView extends JFrame {
     private DefaultTableModel modeloTabla;
     private JScrollPane       scrollTabla;
     private JLabel            lblContador;
+    private Paneles.Marcador  marcador;
 
     // Panel derecho: formulario CRUD adaptativo
     private JPanel      panelFormulario;
@@ -62,7 +63,7 @@ public class DashboardView extends JFrame {
     }
 
     private void initComponentes() {
-        setTitle("Dorsal: " + usuarioActivo.getNombre());
+        setTitle("Kitroom: " + usuarioActivo.getNombre());
         setIconImage(Iconos.imagenLogo(64));
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(1240, 740);
@@ -119,7 +120,8 @@ public class DashboardView extends JFrame {
     // Barra lateral: marca, módulos y usuario
     // ---------------------------------------------------------------
     private JPanel crearBarraLateral() {
-        JPanel lateral = new Paneles.Panel(new BorderLayout(), Paneles.Fondo.LATERAL);
+        JPanel lateral = new Paneles.Panel(new BorderLayout(), Paneles.Fondo.LATERAL)
+            .conCesped(Paneles.Lineas.AREA_ABAJO);   // el usuario conectado, dentro del área
         lateral.setPreferredSize(new Dimension(232, 0));
         lateral.setBorder(BorderFactory.createEmptyBorder(22, 14, 18, 14));
 
@@ -148,9 +150,7 @@ public class DashboardView extends JFrame {
         // Usuario conectado
         JPanel usuario = new JPanel(new GridLayout(0, 1, 0, 2));
         usuario.setOpaque(false);
-        usuario.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createMatteBorder(1, 0, 0, 0, new Color(255, 255, 255, 30)),
-            BorderFactory.createEmptyBorder(14, 8, 0, 0)));
+        usuario.setBorder(BorderFactory.createEmptyBorder(14, 12, 6, 0));
         usuario.add(new Paneles.Texto(usuarioActivo.getNombre(), Estilo.LATERAL));
         String rol = usuarioActivo.getRol() != null ? usuarioActivo.getRol().toString().toLowerCase() : "";
         usuario.add(new Paneles.Texto(rol.isEmpty() ? " " : Character.toUpperCase(rol.charAt(0)) + rol.substring(1),
@@ -182,13 +182,21 @@ public class DashboardView extends JFrame {
         centro.setOpaque(false);
         centro.setBorder(BorderFactory.createEmptyBorder(24, 26, 24, 14));
 
-        JPanel cabecera = new JPanel(new GridLayout(0, 1, 0, 4));
+        JPanel cabecera = new JPanel(new BorderLayout(16, 0));
         cabecera.setOpaque(false);
-        lblModuloActivo = new Paneles.Texto("Elige un módulo", Estilo.TITULO);
-        lblContador = new Paneles.Texto(
-            "Usa la barra lateral para ver clientes, camisetas, chándales, pedidos o usuarios.", Estilo.SUAVE);
-        cabecera.add(lblModuloActivo);
-        cabecera.add(lblContador);
+        JPanel titulos = new JPanel(new GridLayout(0, 1, 0, 2));
+        titulos.setOpaque(false);
+        lblModuloActivo = new Paneles.Texto("Vestuario", Estilo.TITULO);
+        lblContador = new Paneles.Texto("Elige un módulo en la barra lateral.", Estilo.SUAVE);
+        titulos.add(lblModuloActivo);
+        titulos.add(lblContador);
+        cabecera.add(titulos, BorderLayout.CENTER);
+        marcador = new Paneles.Marcador();
+        marcador.setVisible(false);
+        JPanel caja = new JPanel(new GridBagLayout());
+        caja.setOpaque(false);
+        caja.add(marcador);
+        cabecera.add(caja, BorderLayout.EAST);
         centro.add(cabecera, BorderLayout.NORTH);
 
         modeloTabla = new DefaultTableModel() {
@@ -198,6 +206,42 @@ public class DashboardView extends JFrame {
         };
         tabla = new JTable(modeloTabla) {
             @Override public Color getBackground() { return view.ui.Tema.c().superficie(); }
+
+            // La cabecera no ocupa sitio hasta que hay columnas
+            @Override
+            protected javax.swing.table.JTableHeader createDefaultTableHeader() {
+                return new javax.swing.table.JTableHeader(columnModel) {
+                    @Override
+                    public Dimension getPreferredSize() {
+                        Dimension d = super.getPreferredSize();
+                        if (getColumnModel().getColumnCount() == 0) d.height = 0;
+                        return d;
+                    }
+                };
+            }
+
+            // Sin módulo elegido: círculo central del campo y una indicación
+            @Override
+            protected void paintComponent(Graphics g) {
+                super.paintComponent(g);
+                if (getColumnCount() > 0) return;
+                Graphics2D g2 = (Graphics2D) g.create();
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                g2.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+                int w = getWidth(), h = getHeight(), r = Math.min(w, h) / 5;
+                g2.setColor(view.ui.Tema.c().borde());
+                g2.setStroke(new BasicStroke(2f));
+                g2.drawLine(0, h / 2, w, h / 2);
+                g2.drawOval(w / 2 - r, h / 2 - r, 2 * r, 2 * r);
+                g2.setColor(view.ui.Tema.c().fondo());
+                g2.fillRoundRect(w / 2 - 150, h / 2 - 22, 300, 44, 22, 22);
+                g2.setFont(view.ui.Tema.displayMedio(18));
+                g2.setColor(view.ui.Tema.c().textoSuave());
+                String txt = "Elige un módulo para empezar";
+                FontMetrics fm = g2.getFontMetrics();
+                g2.drawString(txt, (w - fm.stringWidth(txt)) / 2, h / 2 - fm.getHeight() / 2 + fm.getAscent());
+                g2.dispose();
+            }
         };
         tabla.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         Paneles.estilizarTabla(tabla);
@@ -233,7 +277,11 @@ public class DashboardView extends JFrame {
     private void actualizarContador() {
         if (modeloTabla.getColumnCount() == 0) return;
         int n = modeloTabla.getRowCount();
-        lblContador.setText(n == 0 ? "Todavía no hay registros." : n + (n == 1 ? " registro" : " registros"));
+        marcador.setValor(n, n == 1 ? "registro" : "registros");
+        marcador.setVisible(true);
+        lblContador.setText(n == 0
+            ? "Todavía no hay registros. Usa la ficha para añadir el primero."
+            : "Elige una fila para verla en la ficha.");
     }
 
     // ---------------------------------------------------------------
