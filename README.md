@@ -1,6 +1,6 @@
 <div align="center">
 
-# Matchkit
+# Matchwear
 
 **Todo el material del club, en su sitio.**
 
@@ -15,7 +15,7 @@ Aplicación de escritorio en Java (Swing) con arquitectura MVC, patrón DAO y My
 
 </div>
 
-![Panel principal de Matchkit](docs/capturas/dashboard.png)
+![Panel principal de Matchwear](docs/capturas/dashboard.png)
 
 <p align="center">
   <img src="docs/capturas/login.png" width="49%" alt="Pantalla de inicio de sesión" />
@@ -28,7 +28,7 @@ Aplicación de escritorio en Java (Swing) con arquitectura MVC, patrón DAO y My
 
 ## Identidad visual
 
-El *match kit* es la equipación con la que un equipo sale a jugar. Matchkit es donde la tienda tiene controlado todo ese material: camisetas, chándales, clientes y pedidos. La interfaz está hecha en **Swing puro, sin librerías externas**: el paquete `view.ui` define el tema y los componentes.
+*Matchwear* es la ropa con la que un equipo sale a jugar. Aquí es donde la tienda tiene controlado todo ese material: camisetas, chándales, clientes y pedidos. La interfaz está hecha en **Swing puro, sin librerías externas**: el paquete `view.ui` define el tema y los componentes.
 
 | Elemento | Decisión |
 |---|---|
@@ -145,7 +145,7 @@ src/
       ├── LoginView.java
       ├── RegistroView.java
       ├── DashboardView.java
-      └── ui/                         — Tema y componentes de Matchkit
+      └── ui/                         — Tema y componentes de Matchwear
            ├── Tema.java              — Paletas clara y oscura, tipografía
            ├── Boton.java             — Botones (principal, secundario, peligro, navegación, enlace)
            ├── Campos.java            — Campos de texto, contraseña y desplegable

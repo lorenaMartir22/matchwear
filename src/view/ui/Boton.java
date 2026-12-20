@@ -5,7 +5,7 @@ import java.awt.*;
 import java.awt.geom.RoundRectangle2D;
 
 /*
- * Botón con el estilo de Matchkit, pintado a mano.
+ * Botón con el estilo de Matchwear, pintado a mano.
  * Variantes:
  *   PRIMARIO   → verde césped, acción principal
  *   SECUNDARIO → contorno, acciones neutras

@@ -13,7 +13,7 @@ import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 
 /*
- * Ventana principal de Matchkit.
+ * Ventana principal de Matchwear.
  * Estructura:
  *   - JMenuBar:       sesión y tema (claro / oscuro)
  *   - Barra lateral:  marca, módulos y usuario conectado
@@ -63,7 +63,7 @@ public class DashboardView extends JFrame {
     }
 
     private void initComponentes() {
-        setTitle("Matchkit: " + usuarioActivo.getNombre());
+        setTitle("Matchwear: " + usuarioActivo.getNombre());
         setIconImage(Iconos.imagenLogo(64));
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(1240, 740);

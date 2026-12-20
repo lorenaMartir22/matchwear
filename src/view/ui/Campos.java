@@ -9,7 +9,7 @@ import java.awt.event.FocusEvent;
 import java.awt.geom.RoundRectangle2D;
 
 /*
- * Campos de texto de Matchkit: borde redondeado, color de foco verde
+ * Campos de texto de Matchwear: borde redondeado, color de foco verde
  * y texto de ejemplo (placeholder) cuando están vacíos.
  */
 public final class Campos {

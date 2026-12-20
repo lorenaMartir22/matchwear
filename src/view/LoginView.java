@@ -11,7 +11,7 @@ import view.ui.Tema;
 import javax.swing.*;
 import java.awt.*;
 
-// Ventana de Login de Matchkit.
+// Ventana de Login de Matchwear.
 // Izquierda: panel de marca. Derecha: formulario de acceso.
 // La lógica de validación la gestiona LoginController.
 
@@ -30,7 +30,7 @@ public class LoginView extends JFrame {
     }
 
     private void initComponentes() {
-        setTitle("Matchkit: iniciar sesión");
+        setTitle("Matchwear: iniciar sesión");
         setIconImage(Iconos.imagenLogo(64));
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(880, 540);
@@ -57,7 +57,7 @@ public class LoginView extends JFrame {
         gbc.insets = new Insets(0, 0, 4, 0);
         marca.add(logo, gbc);
 
-        JLabel nombre = new JLabel("Matchkit");
+        JLabel nombre = new JLabel("Matchwear");
         nombre.setFont(Tema.display(44));
         nombre.setForeground(Color.WHITE);
         gbc.insets = new Insets(0, 0, 2, 0);

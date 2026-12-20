@@ -11,7 +11,7 @@ import javax.swing.*;
 import java.awt.*;
 
 
- // Ventana de Registro de Matchkit.
+ // Ventana de Registro de Matchwear.
  // Muestra u oculta campos según el rol seleccionado.
  // La lógica de inserción la gestiona RegistroController.
 
@@ -51,7 +51,7 @@ public class RegistroView extends JFrame {
     }
 
     private void initComponentes() {
-        setTitle("Matchkit: crear cuenta");
+        setTitle("Matchwear: crear cuenta");
         setIconImage(Iconos.imagenLogo(64));
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setSize(680, 720);

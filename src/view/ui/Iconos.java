@@ -7,7 +7,7 @@ import java.awt.geom.RoundRectangle2D;
 import java.awt.image.BufferedImage;
 
 /*
- * Iconos de Matchkit dibujados con Java2D (sin imágenes ni emojis),
+ * Iconos de Matchwear dibujados con Java2D (sin imágenes ni emojis),
  * así se ven nítidos en cualquier pantalla y cambian de color con el tema.
  * Los iconos de trazo usan el color de texto del componente que los contiene.
  */
@@ -163,7 +163,7 @@ public final class Iconos {
 
     /** Etiqueta con el logo y el nombre, para cabeceras. */
     public static JLabel marca(int tamLogo, float tamTexto, Color colorTexto) {
-        JLabel l = new JLabel("Matchkit", logo(tamLogo), SwingConstants.LEFT);
+        JLabel l = new JLabel("Matchwear", logo(tamLogo), SwingConstants.LEFT);
         l.setFont(Tema.display(tamTexto));
         l.setForeground(colorTexto);
         l.setIconTextGap(10);

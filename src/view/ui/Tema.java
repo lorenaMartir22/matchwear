@@ -11,7 +11,7 @@ import java.util.Arrays;
 import java.util.List;
 
 /*
- * Identidad visual de Matchkit.
+ * Identidad visual de Matchwear.
  * Guarda la paleta activa (clara u oscura) y la tipografía.
  * Los componentes de este paquete leen los colores en el momento de pintar,
  * así que cambiar de tema solo requiere repintar la ventana.
