@@ -1,6 +1,6 @@
 <div align="center">
 
-# Kitroom
+# Matchkit
 
 **Todo el material del club, en su sitio.**
 
@@ -15,7 +15,7 @@ Aplicación de escritorio en Java (Swing) con arquitectura MVC, patrón DAO y My
 
 </div>
 
-![Panel principal de Kitroom](docs/capturas/dashboard.png)
+![Panel principal de Matchkit](docs/capturas/dashboard.png)
 
 <p align="center">
   <img src="docs/capturas/login.png" width="49%" alt="Pantalla de inicio de sesión" />
@@ -28,7 +28,7 @@ Aplicación de escritorio en Java (Swing) con arquitectura MVC, patrón DAO y My
 
 ## Identidad visual
 
-En los clubes de fútbol, el *kit room* es el cuarto donde se guardan y preparan las equipaciones. Eso es Kitroom: el sitio donde la tienda tiene controlado todo su material. La interfaz está hecha en **Swing puro, sin librerías externas**: el paquete `view.ui` define el tema y los componentes.
+El *match kit* es la equipación con la que un equipo sale a jugar. Matchkit es donde la tienda tiene controlado todo ese material: camisetas, chándales, clientes y pedidos. La interfaz está hecha en **Swing puro, sin librerías externas**: el paquete `view.ui` define el tema y los componentes.
 
 | Elemento | Decisión |
 |---|---|
@@ -37,6 +37,8 @@ En los clubes de fútbol, el *kit room* es el cuarto donde se guardan y preparan
 | Tipografía | [Oswald](https://github.com/googlefonts/OswaldFont), condensada como los dorsales y los marcadores, para la marca y los títulos; Segoe UI (o la mejor sans-serif disponible) para el resto |
 | Marcador | El número de registros de cada módulo se muestra como un marcador de estadio |
 | Logo | Una camiseta con el 10 y el cuello en amarillo tarjeta, dibujada en código; también es el icono de las ventanas |
+| Acciones | Botones compactos solo con icono en la ficha (nuevo, guardar, eliminar), con el nombre al pasar el ratón; eliminar se rellena de rojo solo al pasar por encima |
+| Atajos | `Ctrl+N` nuevo, `Ctrl+S` guardar y `Supr` eliminar (con la tabla seleccionada) |
 | Temas | Claro y oscuro, se cambian en el menú **Tema** sin reiniciar la ventana |
 
 ---|---|
@@ -143,7 +145,7 @@ src/
       ├── LoginView.java
       ├── RegistroView.java
       ├── DashboardView.java
-      └── ui/                         — Tema y componentes de Kitroom
+      └── ui/                         — Tema y componentes de Matchkit
            ├── Tema.java              — Paletas clara y oscura, tipografía
            ├── Boton.java             — Botones (principal, secundario, peligro, navegación, enlace)
            ├── Campos.java            — Campos de texto, contraseña y desplegable

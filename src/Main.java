@@ -2,7 +2,7 @@ import view.LoginView;
 import view.ui.Tema;
 import javax.swing.SwingUtilities;
 
-// Punto de entrada de Kitroom.
+// Punto de entrada de Matchkit.
 // Instala el tema visual y lanza la ventana de Login en el hilo de eventos de Swing (EDT).
 
 public class Main {

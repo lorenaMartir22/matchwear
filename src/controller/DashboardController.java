@@ -441,7 +441,7 @@ public class DashboardController {
     }
 
     private void aplicarTema(boolean oscuro) {
-        // El tema de Kitroom cambia los colores de todas las ventanas abiertas
+        // El tema de Matchkit cambia los colores de todas las ventanas abiertas
         view.ui.Tema.setOscuro(oscuro);
     }
 }

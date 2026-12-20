@@ -11,7 +11,7 @@ import javax.swing.*;
 import java.awt.*;
 
 
- // Ventana de Registro de Kitroom.
+ // Ventana de Registro de Matchkit.
  // Muestra u oculta campos según el rol seleccionado.
  // La lógica de inserción la gestiona RegistroController.
 
@@ -51,7 +51,7 @@ public class RegistroView extends JFrame {
     }
 
     private void initComponentes() {
-        setTitle("Kitroom: crear cuenta");
+        setTitle("Matchkit: crear cuenta");
         setIconImage(Iconos.imagenLogo(64));
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setSize(680, 720);

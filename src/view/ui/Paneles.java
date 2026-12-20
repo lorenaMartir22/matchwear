@@ -8,7 +8,7 @@ import java.awt.*;
 import java.awt.geom.RoundRectangle2D;
 
 /*
- * Paneles, textos, tabla y barras de desplazamiento con el estilo de Kitroom.
+ * Paneles, textos, tabla y barras de desplazamiento con el estilo de Matchkit.
  * Todos leen los colores del tema al pintarse.
  */
 public final class Paneles {
@@ -204,7 +204,7 @@ public final class Paneles {
         }
     }
 
-    /** Aplica el estilo de Kitroom a una tabla: filas altas, rayado suave y cabecera limpia. */
+    /** Aplica el estilo de Matchkit a una tabla: filas altas, rayado suave y cabecera limpia. */
     public static void estilizarTabla(JTable tabla) {
         tabla.setRowHeight(36);
         tabla.setShowGrid(false);
