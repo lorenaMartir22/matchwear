@@ -1,8 +1,10 @@
 <div align="center">
 
-# Dorsal
+# Kitroom
 
-**Gestión de una tienda de equipaciones de fútbol: camisetas, chándales, clientes y pedidos.**
+**Todo el material del club, en su sitio.**
+
+Gestión de una tienda de equipaciones de fútbol: camisetas, chándales, clientes y pedidos.
 
 Aplicación de escritorio en Java (Swing) con arquitectura MVC, patrón DAO y MySQL.
 
@@ -13,7 +15,7 @@ Aplicación de escritorio en Java (Swing) con arquitectura MVC, patrón DAO y My
 
 </div>
 
-![Panel principal de Dorsal](docs/capturas/dashboard.png)
+![Panel principal de Kitroom](docs/capturas/dashboard.png)
 
 <p align="center">
   <img src="docs/capturas/login.png" width="49%" alt="Pantalla de inicio de sesión" />
@@ -26,10 +28,18 @@ Aplicación de escritorio en Java (Swing) con arquitectura MVC, patrón DAO y My
 
 ## Identidad visual
 
-Dorsal toma su nombre del número de la espalda de una camiseta, el dato que más se personaliza en la tienda. La interfaz está hecha en **Swing puro, sin librerías externas**: el paquete `view.ui` define el tema y los componentes.
+En los clubes de fútbol, el *kit room* es el cuarto donde se guardan y preparan las equipaciones. Eso es Kitroom: el sitio donde la tienda tiene controlado todo su material. La interfaz está hecha en **Swing puro, sin librerías externas**: el paquete `view.ui` define el tema y los componentes.
 
 | Elemento | Decisión |
 |---|---|
+| Césped | La barra lateral y la pantalla de inicio son un campo visto desde arriba: franjas de césped segado y líneas de cal (círculo central, áreas, medio campo) dibujadas con Java2D |
+| Colores | Verde césped para la acción principal, "noche de estadio" para el campo, amarillo tarjeta para avisos y rojo tarjeta para borrar |
+| Tipografía | [Oswald](https://github.com/googlefonts/OswaldFont), condensada como los dorsales y los marcadores, para la marca y los títulos; Segoe UI (o la mejor sans-serif disponible) para el resto |
+| Marcador | El número de registros de cada módulo se muestra como un marcador de estadio |
+| Logo | Una camiseta con el 10 y el cuello en amarillo tarjeta, dibujada en código; también es el icono de las ventanas |
+| Temas | Claro y oscuro, se cambian en el menú **Tema** sin reiniciar la ventana |
+
+---|---|
 | Colores | Verde césped para la acción principal, "noche de estadio" en la barra lateral, amarillo tarjeta para avisos y rojo tarjeta para borrar |
 | Temas | Claro y oscuro, se cambian en el menú **Tema** sin reiniciar la ventana |
 | Tipografía | Segoe UI en Windows (o la mejor sans-serif disponible) |
@@ -133,12 +143,13 @@ src/
       ├── LoginView.java
       ├── RegistroView.java
       ├── DashboardView.java
-      └── ui/                         — Tema y componentes de Dorsal
+      └── ui/                         — Tema y componentes de Kitroom
            ├── Tema.java              — Paletas clara y oscura, tipografía
            ├── Boton.java             — Botones (principal, secundario, peligro, navegación, enlace)
            ├── Campos.java            — Campos de texto, contraseña y desplegable
-           ├── Paneles.java           — Paneles, textos, tabla y barras de desplazamiento
-           └── Iconos.java            — Logo e iconos dibujados con Java2D
+           ├── Paneles.java           — Césped, marcador, paneles, tabla y barras de desplazamiento
+           ├── Iconos.java            — Logo e iconos dibujados con Java2D
+           └── fuentes/               — Oswald (licencia SIL OFL 1.1, ver OFL.txt)
 ```
 
 ### Decisiones técnicas destacadas
@@ -343,3 +354,9 @@ Login
                                   ├── Rol CLIENTE  (dirección + teléfono)
                                   └── Rol EMPLEADO (puesto + fecha contratación)
 ```
+
+---
+
+## Créditos
+
+- Fuente **Oswald** © The Oswald Project Authors, bajo licencia [SIL Open Font License 1.1](src/view/ui/fuentes/OFL.txt).
