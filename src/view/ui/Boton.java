@@ -5,7 +5,7 @@ import java.awt.*;
 import java.awt.geom.RoundRectangle2D;
 
 /*
- * Botón con el estilo de Dorsal, pintado a mano.
+ * Botón con el estilo de Kitroom, pintado a mano.
  * Variantes:
  *   PRIMARIO   → verde césped, acción principal
  *   SECUNDARIO → contorno, acciones neutras

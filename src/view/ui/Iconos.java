@@ -7,7 +7,7 @@ import java.awt.geom.RoundRectangle2D;
 import java.awt.image.BufferedImage;
 
 /*
- * Iconos de Dorsal dibujados con Java2D (sin imágenes ni emojis),
+ * Iconos de Kitroom dibujados con Java2D (sin imágenes ni emojis),
  * así se ven nítidos en cualquier pantalla y cambian de color con el tema.
  * Los iconos de trazo usan el color de texto del componente que los contiene.
  */
@@ -132,7 +132,7 @@ public final class Iconos {
             cuello.curveTo(10, 5.6, 14, 5.6, 15.4, 3.6);
             g2.draw(cuello);
 
-            // Dorsal 10
+            // Dorsal número 10
             g2.setColor(Color.WHITE);
             Font f = Tema.fuente(Font.BOLD, 8).deriveFont(7.6f);
             g2.setFont(f);
@@ -147,8 +147,8 @@ public final class Iconos {
 
     /** Etiqueta con el logo y el nombre, para cabeceras. */
     public static JLabel marca(int tamLogo, float tamTexto, Color colorTexto) {
-        JLabel l = new JLabel("Dorsal", logo(tamLogo), SwingConstants.LEFT);
-        l.setFont(Tema.fuente(Font.BOLD, tamTexto));
+        JLabel l = new JLabel("Kitroom", logo(tamLogo), SwingConstants.LEFT);
+        l.setFont(Tema.display(tamTexto));
         l.setForeground(colorTexto);
         l.setIconTextGap(10);
         return l;
