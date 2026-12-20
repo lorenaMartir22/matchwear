@@ -2,18 +2,23 @@ package view;
 
 import controller.DashboardController;
 import model.Usuario;
+import view.ui.Boton;
+import view.ui.Campos;
+import view.ui.Iconos;
+import view.ui.Paneles;
+import view.ui.Paneles.Estilo;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 
 /*
- * Ventana principal de la aplicación.
+ * Ventana principal de Dorsal.
  * Estructura:
- *   - JMenuBar:       opciones de sesión y tema
- *   - Panel lateral:  botones de módulo (navegación)
- *   - JTable central: muestra los datos del módulo activo
- *   - Panel derecho:  formulario CRUD adaptativo
+ *   - JMenuBar:       sesión y tema (claro / oscuro)
+ *   - Barra lateral:  marca, módulos y usuario conectado
+ *   - Centro:         título del módulo, nº de registros y tabla
+ *   - Derecha:        ficha con el formulario CRUD adaptativo
  */
 public class DashboardView extends JFrame {
 
@@ -26,22 +31,24 @@ public class DashboardView extends JFrame {
     private JMenuItem         itemTemaClaro;
     private JMenuItem         itemTemaOscuro;
 
-    // Panel lateral de navegación
-    private JButton btnModClientes;
-    private JButton btnModCamisetas;
-    private JButton btnModChandales;
-    private JButton btnModPedidos;
-    private JButton btnModUsuarios;
+    // Barra lateral de navegación
+    private Boton btnModClientes;
+    private Boton btnModCamisetas;
+    private Boton btnModChandales;
+    private Boton btnModPedidos;
+    private Boton btnModUsuarios;
 
     // Tabla central
     private JTable            tabla;
     private DefaultTableModel modeloTabla;
     private JScrollPane       scrollTabla;
+    private JLabel            lblContador;
 
-    // Panel derecho — formulario CRUD adaptativo
+    // Panel derecho: formulario CRUD adaptativo
     private JPanel      panelFormulario;
     private JLabel[]    labelsFormulario;
     private JTextField[]camposFormulario;
+    private JLabel      lblTipoProducto;
     private JComboBox<String> cmbTipoProducto; // Solo visible en módulo Pedidos
     private JButton     btnNuevo;
     private JButton     btnGuardar;
@@ -55,16 +62,40 @@ public class DashboardView extends JFrame {
     }
 
     private void initComponentes() {
-        setTitle("Tienda Fútbol — Dashboard  |  " + usuarioActivo.getNombre());
+        setTitle("Dorsal: " + usuarioActivo.getNombre());
+        setIconImage(Iconos.imagenLogo(64));
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(1100, 650);
+        setSize(1240, 740);
+        setMinimumSize(new Dimension(1000, 600));
         setLocationRelativeTo(null);
-        setLayout(new BorderLayout());
 
-       
-        // JMenuBar
-        
-        menuBar             = new JMenuBar();
+        JPanel raiz = new Paneles.Panel(new BorderLayout(), Paneles.Fondo.FONDO);
+        setContentPane(raiz);
+
+        crearMenu();
+        raiz.add(crearBarraLateral(), BorderLayout.WEST);
+        raiz.add(crearCentro(), BorderLayout.CENTER);
+        raiz.add(crearFicha(), BorderLayout.EAST);
+
+        setVisible(true);
+        // El foco empieza en la tabla, no en el primer botón de la barra lateral
+        tabla.requestFocusInWindow();
+    }
+
+    // ---------------------------------------------------------------
+    // Menú superior
+    // ---------------------------------------------------------------
+    private void crearMenu() {
+        // Barra de menú plana con el color de superficie del tema
+        menuBar = new JMenuBar() {
+            @Override
+            protected void paintComponent(Graphics g) {
+                g.setColor(view.ui.Tema.c().superficie());
+                g.fillRect(0, 0, getWidth(), getHeight());
+                g.setColor(view.ui.Tema.c().borde());
+                g.drawLine(0, getHeight() - 1, getWidth(), getHeight() - 1);
+            }
+        };
         JMenu menuSesion    = new JMenu("Sesión");
         JMenu menuTema      = new JMenu("Tema");
 
@@ -82,139 +113,214 @@ public class DashboardView extends JFrame {
         menuBar.add(menuSesion);
         menuBar.add(menuTema);
         setJMenuBar(menuBar);
+    }
 
-        
-        // Panel lateral de navegación
-       
-        JPanel panelLateral = new JPanel();
-        panelLateral.setLayout(new BoxLayout(panelLateral, BoxLayout.Y_AXIS));
-        panelLateral.setBackground(new Color(45, 45, 45));
-        panelLateral.setPreferredSize(new Dimension(160, 0));
-        panelLateral.setBorder(BorderFactory.createEmptyBorder(15, 10, 15, 10));
+    // ---------------------------------------------------------------
+    // Barra lateral: marca, módulos y usuario
+    // ---------------------------------------------------------------
+    private JPanel crearBarraLateral() {
+        JPanel lateral = new Paneles.Panel(new BorderLayout(), Paneles.Fondo.LATERAL);
+        lateral.setPreferredSize(new Dimension(232, 0));
+        lateral.setBorder(BorderFactory.createEmptyBorder(22, 14, 18, 14));
 
-        JLabel lblMenu = new JLabel("MÓDULOS");
-        lblMenu.setForeground(Color.GRAY);
-        lblMenu.setFont(new Font("Arial", Font.BOLD, 11));
-        lblMenu.setAlignmentX(Component.CENTER_ALIGNMENT);
-        panelLateral.add(lblMenu);
-        panelLateral.add(Box.createRigidArea(new Dimension(0, 10)));
+        JLabel marca = Iconos.marca(32, 22, Color.WHITE);
+        marca.setBorder(BorderFactory.createEmptyBorder(0, 8, 26, 0));
+        lateral.add(marca, BorderLayout.NORTH);
 
-        btnModClientes  = crearBotonModulo("👤 Clientes");
-        btnModCamisetas = crearBotonModulo("👕 Camisetas");
-        btnModChandales = crearBotonModulo("🧥 Chándales");
-        btnModPedidos   = crearBotonModulo("📦 Pedidos");
-        btnModUsuarios  = crearBotonModulo("🔑 Usuarios");
+        JPanel nav = new JPanel();
+        nav.setOpaque(false);
+        nav.setLayout(new BoxLayout(nav, BoxLayout.Y_AXIS));
 
-        panelLateral.add(btnModClientes);
-        panelLateral.add(Box.createRigidArea(new Dimension(0, 8)));
-        panelLateral.add(btnModCamisetas);
-        panelLateral.add(Box.createRigidArea(new Dimension(0, 8)));
-        panelLateral.add(btnModChandales);
-        panelLateral.add(Box.createRigidArea(new Dimension(0, 8)));
-        panelLateral.add(btnModPedidos);
-        panelLateral.add(Box.createRigidArea(new Dimension(0, 8)));
-        panelLateral.add(btnModUsuarios);
+        btnModClientes  = crearBotonModulo("Clientes",  Iconos.Tipo.CLIENTES);
+        btnModCamisetas = crearBotonModulo("Camisetas", Iconos.Tipo.CAMISETA);
+        btnModChandales = crearBotonModulo("Chándales", Iconos.Tipo.CHANDAL);
+        btnModPedidos   = crearBotonModulo("Pedidos",   Iconos.Tipo.PEDIDOS);
+        btnModUsuarios  = crearBotonModulo("Usuarios",  Iconos.Tipo.USUARIOS);
 
-        add(panelLateral, BorderLayout.WEST);
+        for (Boton b : new Boton[]{btnModClientes, btnModCamisetas, btnModChandales, btnModPedidos, btnModUsuarios}) {
+            nav.add(b);
+            nav.add(Box.createRigidArea(new Dimension(0, 4)));
+            // Marca como activo el módulo pulsado
+            b.addActionListener(e -> marcarModulo(b));
+        }
+        lateral.add(nav, BorderLayout.CENTER);
 
-        
-        // Panel central — tabla
-        
-        JPanel panelCentral = new JPanel(new BorderLayout());
-        panelCentral.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 5));
+        // Usuario conectado
+        JPanel usuario = new JPanel(new GridLayout(0, 1, 0, 2));
+        usuario.setOpaque(false);
+        usuario.setBorder(BorderFactory.createCompoundBorder(
+            BorderFactory.createMatteBorder(1, 0, 0, 0, new Color(255, 255, 255, 30)),
+            BorderFactory.createEmptyBorder(14, 8, 0, 0)));
+        usuario.add(new Paneles.Texto(usuarioActivo.getNombre(), Estilo.LATERAL));
+        String rol = usuarioActivo.getRol() != null ? usuarioActivo.getRol().toString().toLowerCase() : "";
+        usuario.add(new Paneles.Texto(rol.isEmpty() ? " " : Character.toUpperCase(rol.charAt(0)) + rol.substring(1),
+            Estilo.LATERAL_SUAVE));
+        lateral.add(usuario, BorderLayout.SOUTH);
 
-        lblModuloActivo = new JLabel("Selecciona un módulo");
-        lblModuloActivo.setFont(new Font("Arial", Font.BOLD, 16));
-        lblModuloActivo.setBorder(BorderFactory.createEmptyBorder(0, 0, 8, 0));
-        panelCentral.add(lblModuloActivo, BorderLayout.NORTH);
+        return lateral;
+    }
+
+    // Crea un botón de módulo con icono y estado activo
+    private Boton crearBotonModulo(String texto, Iconos.Tipo tipo) {
+        Boton btn = new Boton(texto, Iconos.de(tipo), Boton.Variante.NAV);
+        btn.setAlignmentX(Component.LEFT_ALIGNMENT);
+        btn.setMaximumSize(new Dimension(Integer.MAX_VALUE, 42));
+        return btn;
+    }
+
+    private void marcarModulo(Boton activo) {
+        for (Boton b : new Boton[]{btnModClientes, btnModCamisetas, btnModChandales, btnModPedidos, btnModUsuarios}) {
+            b.setActivo(b == activo);
+        }
+    }
+
+    // ---------------------------------------------------------------
+    // Centro: título, contador y tabla
+    // ---------------------------------------------------------------
+    private JPanel crearCentro() {
+        JPanel centro = new JPanel(new BorderLayout(0, 16));
+        centro.setOpaque(false);
+        centro.setBorder(BorderFactory.createEmptyBorder(24, 26, 24, 14));
+
+        JPanel cabecera = new JPanel(new GridLayout(0, 1, 0, 4));
+        cabecera.setOpaque(false);
+        lblModuloActivo = new Paneles.Texto("Elige un módulo", Estilo.TITULO);
+        lblContador = new Paneles.Texto(
+            "Usa la barra lateral para ver clientes, camisetas, chándales, pedidos o usuarios.", Estilo.SUAVE);
+        cabecera.add(lblModuloActivo);
+        cabecera.add(lblContador);
+        centro.add(cabecera, BorderLayout.NORTH);
 
         modeloTabla = new DefaultTableModel() {
             // Celdas no editables directamente en la tabla
             @Override
             public boolean isCellEditable(int row, int column) { return false; }
         };
-        tabla = new JTable(modeloTabla);
+        tabla = new JTable(modeloTabla) {
+            @Override public Color getBackground() { return view.ui.Tema.c().superficie(); }
+        };
         tabla.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        tabla.setRowHeight(24);
-        tabla.getTableHeader().setReorderingAllowed(false);
-        scrollTabla = new JScrollPane(tabla);
-        panelCentral.add(scrollTabla, BorderLayout.CENTER);
+        Paneles.estilizarTabla(tabla);
 
-        add(panelCentral, BorderLayout.CENTER);
+        // El contador se actualiza solo cuando el Controller carga datos
+        modeloTabla.addTableModelListener(e -> {
+            actualizarContador();
+            SwingUtilities.invokeLater(this::ajustarColumnas);
+        });
 
-       
-        // Panel derecho — formulario CRUD adaptativo (máx 8 campos)
-        
+        scrollTabla = Paneles.scroll(tabla);
+        centro.add(Paneles.envolverTabla(scrollTabla), BorderLayout.CENTER);
+        return centro;
+    }
+
+    // Ajusta el ancho de cada columna a su contenido; la última ocupa el espacio sobrante
+    private void ajustarColumnas() {
+        var columnas = tabla.getColumnModel();
+        int total = columnas.getColumnCount();
+        if (total == 0) return;
+        for (int c = 0; c < total; c++) {
+            var cabecera = tabla.getTableHeader().getDefaultRenderer()
+                .getTableCellRendererComponent(tabla, columnas.getColumn(c).getHeaderValue(), false, false, -1, c);
+            int ancho = cabecera.getPreferredSize().width;
+            for (int f = 0; f < Math.min(tabla.getRowCount(), 200); f++) {
+                Component celda = tabla.prepareRenderer(tabla.getCellRenderer(f, c), f, c);
+                ancho = Math.max(ancho, celda.getPreferredSize().width);
+            }
+            columnas.getColumn(c).setPreferredWidth(Math.min(ancho + 8, 320));
+        }
+    }
+
+    private void actualizarContador() {
+        if (modeloTabla.getColumnCount() == 0) return;
+        int n = modeloTabla.getRowCount();
+        lblContador.setText(n == 0 ? "Todavía no hay registros." : n + (n == 1 ? " registro" : " registros"));
+    }
+
+    // ---------------------------------------------------------------
+    // Derecha: ficha con el formulario CRUD (máx. 8 campos)
+    // ---------------------------------------------------------------
+    private JComponent crearFicha() {
+        Paneles.Tarjeta ficha = new Paneles.Tarjeta(new BorderLayout(0, 14));
+        ficha.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+
+        JPanel cabecera = new JPanel(new GridLayout(0, 1, 0, 2));
+        cabecera.setOpaque(false);
+        cabecera.add(new Paneles.Texto("Ficha", Estilo.SUBTITULO));
+        cabecera.add(new Paneles.Texto("Elige una fila para editarla.", Estilo.SUAVE));
+        ficha.add(cabecera, BorderLayout.NORTH);
+
         panelFormulario = new JPanel(new GridBagLayout());
-        panelFormulario.setPreferredSize(new Dimension(230, 0));
-        panelFormulario.setBorder(BorderFactory.createTitledBorder("Operaciones"));
+        panelFormulario.setOpaque(false);
         GridBagConstraints gbc = new GridBagConstraints();
-        gbc.fill      = GridBagConstraints.HORIZONTAL;
-        gbc.insets    = new Insets(4, 6, 4, 6);
-        gbc.gridwidth = GridBagConstraints.REMAINDER;
+        gbc.gridx = 0;
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        gbc.weightx = 1;
 
-        // Creamos 8 pares label+campo genéricos; el Controller los rellena
+        // Creamos 8 pares etiqueta + campo genéricos; el Controller los rellena
         int maxCampos = 8;
         labelsFormulario = new JLabel[maxCampos];
         camposFormulario = new JTextField[maxCampos];
 
         for (int i = 0; i < maxCampos; i++) {
-            labelsFormulario[i] = new JLabel("");
-            camposFormulario[i] = new JTextField();
+            labelsFormulario[i] = new Paneles.Texto("", Estilo.ETIQUETA);
+            camposFormulario[i] = new Campos.Texto(null);
+            labelsFormulario[i].setVisible(false);
+            camposFormulario[i].setVisible(false);
+            gbc.insets = new Insets(0, 0, 5, 0);
             panelFormulario.add(labelsFormulario[i], gbc);
+            gbc.insets = new Insets(0, 0, 12, 0);
             panelFormulario.add(camposFormulario[i], gbc);
         }
 
-        // ComboBox tipo producto (solo Pedidos)
-        cmbTipoProducto = new JComboBox<>(new String[]{"CAMISETA", "CHANDAL"});
+        // Desplegable de tipo de producto (solo Pedidos)
+        lblTipoProducto = new Paneles.Texto("Tipo de producto", Estilo.ETIQUETA);
+        cmbTipoProducto = Campos.desplegable(new String[]{"CAMISETA", "CHANDAL"}) ;
+        lblTipoProducto.setVisible(false);
         cmbTipoProducto.setVisible(false);
+        gbc.insets = new Insets(0, 0, 5, 0);
+        panelFormulario.add(lblTipoProducto, gbc);
+        gbc.insets = new Insets(0, 0, 12, 0);
         panelFormulario.add(cmbTipoProducto, gbc);
 
-        // Separador
-        panelFormulario.add(new JSeparator(), gbc);
+        // El label acompaña al desplegable cuando el Controller lo muestra u oculta
+        cmbTipoProducto.addComponentListener(new java.awt.event.ComponentAdapter() {
+            @Override public void componentShown(java.awt.event.ComponentEvent e)  { lblTipoProducto.setVisible(true); }
+            @Override public void componentHidden(java.awt.event.ComponentEvent e) { lblTipoProducto.setVisible(false); }
+        });
+
+        gbc.weighty = 1;
+        panelFormulario.add(Box.createVerticalGlue(), gbc);
+
+        JScrollPane scrollForm = Paneles.scroll(panelFormulario);
+        scrollForm.setOpaque(false);
+        ficha.add(scrollForm, BorderLayout.CENTER);
 
         // Botones de operación
-        btnNuevo    = new JButton("Nuevo");
-        btnGuardar  = new JButton("Guardar");
-        btnEliminar = new JButton("Eliminar");
+        btnNuevo    = new Boton("Nuevo", Boton.Variante.SECUNDARIO);
+        btnGuardar  = new Boton("Guardar", Boton.Variante.PRIMARIO);
+        btnEliminar = new Boton("Eliminar", Boton.Variante.PELIGRO);
 
-        btnNuevo.setBackground(new Color(30, 144, 255));
-        btnNuevo.setForeground(Color.WHITE);
-        btnNuevo.setFocusPainted(false);
+        JPanel botones = new JPanel(new GridLayout(0, 1, 0, 8));
+        botones.setOpaque(false);
+        JPanel fila = new JPanel(new GridLayout(1, 2, 8, 0));
+        fila.setOpaque(false);
+        fila.add(btnNuevo);
+        fila.add(btnGuardar);
+        botones.add(fila);
+        botones.add(btnEliminar);
+        ficha.add(botones, BorderLayout.SOUTH);
 
-        btnGuardar.setBackground(new Color(34, 139, 34));
-        btnGuardar.setForeground(Color.WHITE);
-        btnGuardar.setFocusPainted(false);
-
-        btnEliminar.setBackground(new Color(178, 34, 34));
-        btnEliminar.setForeground(Color.WHITE);
-        btnEliminar.setFocusPainted(false);
-
-        panelFormulario.add(btnNuevo,    gbc);
-        panelFormulario.add(btnGuardar,  gbc);
-        panelFormulario.add(btnEliminar, gbc);
-
-        add(panelFormulario, BorderLayout.EAST);
-
-        setVisible(true);
+        JPanel envoltorio = new JPanel(new BorderLayout());
+        envoltorio.setOpaque(false);
+        envoltorio.setBorder(BorderFactory.createEmptyBorder(24, 12, 24, 24));
+        envoltorio.setPreferredSize(new Dimension(320, 0));
+        envoltorio.add(ficha, BorderLayout.CENTER);
+        return envoltorio;
     }
 
-    // Crea un botón de módulo con estilo uniforme
-    private JButton crearBotonModulo(String texto) {
-        JButton btn = new JButton(texto);
-        btn.setAlignmentX(Component.CENTER_ALIGNMENT);
-        btn.setMaximumSize(new Dimension(140, 36));
-        btn.setBackground(new Color(70, 70, 70));
-        btn.setForeground(Color.WHITE);
-        btn.setFocusPainted(false);
-        btn.setBorderPainted(false);
-        btn.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-        return btn;
-    }
 
-    
     // Getters que usa el Controller
-   
+
     public JTable            getTabla()              { return tabla; }
     public DefaultTableModel getModeloTabla()        { return modeloTabla; }
     public JLabel            getLblModuloActivo()    { return lblModuloActivo; }
@@ -250,7 +356,7 @@ public class DashboardView extends JFrame {
     public void configurarFormulario(String[] nombres) {
         for (int i = 0; i < labelsFormulario.length; i++) {
             if (i < nombres.length) {
-                labelsFormulario[i].setText(nombres[i] + ":");
+                labelsFormulario[i].setText(nombres[i]);
                 labelsFormulario[i].setVisible(true);
                 camposFormulario[i].setVisible(true);
                 camposFormulario[i].setText("");
