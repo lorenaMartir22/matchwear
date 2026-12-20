@@ -7,7 +7,7 @@ import java.awt.geom.RoundRectangle2D;
 import java.awt.image.BufferedImage;
 
 /*
- * Iconos de Kitroom dibujados con Java2D (sin imágenes ni emojis),
+ * Iconos de Matchkit dibujados con Java2D (sin imágenes ni emojis),
  * así se ven nítidos en cualquier pantalla y cambian de color con el tema.
  * Los iconos de trazo usan el color de texto del componente que los contiene.
  */
@@ -15,7 +15,7 @@ public final class Iconos {
 
     private Iconos() {}
 
-    public enum Tipo { CLIENTES, CAMISETA, CHANDAL, PEDIDOS, USUARIOS }
+    public enum Tipo { CLIENTES, CAMISETA, CHANDAL, PEDIDOS, USUARIOS, NUEVO, GUARDAR, ELIMINAR }
 
     /** Icono de trazo de 18 px para la navegación. */
     public static Icon de(Tipo tipo) {
@@ -94,6 +94,22 @@ public final class Iconos {
                     g2.drawLine(14, 7, 15, 3);
                     g2.drawLine(9, 3, 15, 3);
                 }
+                case NUEVO -> {
+                    g2.drawLine(12, 5, 12, 19);
+                    g2.drawLine(5, 12, 19, 12);
+                }
+                case GUARDAR -> {
+                    g2.drawPolyline(new int[]{5, 10, 19}, new int[]{12, 17, 7}, 3);
+                }
+                case ELIMINAR -> {
+                    g2.drawLine(4, 7, 20, 7);
+                    g2.drawLine(9, 7, 10, 4);
+                    g2.drawLine(10, 4, 14, 4);
+                    g2.drawLine(14, 4, 15, 7);
+                    g2.draw(new RoundRectangle2D.Float(6, 7, 12, 13, 3, 3));
+                    g2.drawLine(10, 11, 10, 16);
+                    g2.drawLine(14, 11, 14, 16);
+                }
                 case USUARIOS -> {
                     g2.drawOval(3, 8, 8, 8);
                     g2.drawLine(11, 12, 21, 12);
@@ -147,7 +163,7 @@ public final class Iconos {
 
     /** Etiqueta con el logo y el nombre, para cabeceras. */
     public static JLabel marca(int tamLogo, float tamTexto, Color colorTexto) {
-        JLabel l = new JLabel("Kitroom", logo(tamLogo), SwingConstants.LEFT);
+        JLabel l = new JLabel("Matchkit", logo(tamLogo), SwingConstants.LEFT);
         l.setFont(Tema.display(tamTexto));
         l.setForeground(colorTexto);
         l.setIconTextGap(10);

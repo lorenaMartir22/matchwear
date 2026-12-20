@@ -5,7 +5,7 @@ import java.awt.*;
 import java.awt.geom.RoundRectangle2D;
 
 /*
- * Botón con el estilo de Kitroom, pintado a mano.
+ * Botón con el estilo de Matchkit, pintado a mano.
  * Variantes:
  *   PRIMARIO   → verde césped, acción principal
  *   SECUNDARIO → contorno, acciones neutras
@@ -15,7 +15,7 @@ import java.awt.geom.RoundRectangle2D;
  */
 public class Boton extends JButton {
 
-    public enum Variante { PRIMARIO, SECUNDARIO, PELIGRO, NAV, ENLACE }
+    public enum Variante { PRIMARIO, SECUNDARIO, PELIGRO, NAV, ENLACE, ICONO, ICONO_PRIMARIO, ICONO_PELIGRO }
 
     private final Variante variante;
     private boolean activo;
@@ -35,7 +35,16 @@ public class Boton extends JButton {
         setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         setIconTextGap(12);
 
-        if (variante == Variante.NAV) {
+        if (esIcono()) {
+            // Botón cuadrado solo con icono; el texto va al aviso y a los lectores de pantalla
+            setBorder(BorderFactory.createEmptyBorder());
+            setPreferredSize(new Dimension(42, 42));
+            setMinimumSize(new Dimension(42, 42));
+            setMaximumSize(new Dimension(42, 42));
+            setToolTipText(texto);
+            getAccessibleContext().setAccessibleName(texto);
+            setText(null);
+        } else if (variante == Variante.NAV) {
             setHorizontalAlignment(SwingConstants.LEFT);
             setBorder(BorderFactory.createEmptyBorder(10, 14, 10, 14));
             setFont(Tema.fuente(Font.PLAIN, 14));
@@ -46,6 +55,10 @@ public class Boton extends JButton {
             setBorder(BorderFactory.createEmptyBorder(10, 18, 10, 18));
             setFont(Tema.fuente(Font.BOLD, 14));
         }
+    }
+
+    private boolean esIcono() {
+        return variante == Variante.ICONO || variante == Variante.ICONO_PRIMARIO || variante == Variante.ICONO_PELIGRO;
     }
 
     public void setActivo(boolean activo) {
@@ -66,6 +79,9 @@ public class Boton extends JButton {
             case SECUNDARIO -> p.texto();
             case NAV        -> activo ? Color.WHITE : p.lateralTexto();
             case ENLACE     -> p.primario();
+            case ICONO      -> p.texto();
+            case ICONO_PRIMARIO -> p.sobrePrimario();
+            case ICONO_PELIGRO  -> getModel().isRollover() ? p.sobreRojo() : p.rojo();
         };
     }
 
@@ -106,6 +122,30 @@ public class Boton extends JButton {
                 }
             }
             case ENLACE -> { /* solo texto */ }
+            case ICONO -> {
+                g2.setColor(hover ? p.superficieAlt() : p.superficie());
+                g2.fill(forma);
+                g2.setColor(hover ? p.textoSuave() : p.borde());
+                g2.setStroke(new BasicStroke(1.2f));
+                g2.draw(forma);
+            }
+            case ICONO_PRIMARIO -> {
+                g2.setColor(hover || pulsado ? p.primarioHover() : p.primario());
+                g2.fill(forma);
+            }
+            case ICONO_PELIGRO -> {
+                // Contorno rojo que se rellena al pasar el ratón: borrar nunca es el gesto por defecto
+                if (hover || pulsado) {
+                    g2.setColor(p.rojo());
+                    g2.fill(forma);
+                } else {
+                    g2.setColor(p.superficie());
+                    g2.fill(forma);
+                    g2.setColor(Tema.mezcla(p.rojo(), p.superficie(), 0.35f));
+                    g2.setStroke(new BasicStroke(1.2f));
+                    g2.draw(forma);
+                }
+            }
         }
 
         if (!isEnabled()) {

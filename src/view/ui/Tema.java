@@ -11,7 +11,7 @@ import java.util.Arrays;
 import java.util.List;
 
 /*
- * Identidad visual de Kitroom.
+ * Identidad visual de Matchkit.
  * Guarda la paleta activa (clara u oscura) y la tipografía.
  * Los componentes de este paquete leen los colores en el momento de pintar,
  * así que cambiar de tema solo requiere repintar la ventana.
@@ -191,8 +191,9 @@ public final class Tema {
         put("MenuItem.selectionForeground", p.texto());
         put("PopupMenu.background", p.superficie());
         put("Separator.foreground", p.borde());
-        put("ToolTip.background", p.texto());
-        put("ToolTip.foreground", p.superficie());
+        put("ToolTip.background", p.lateral());
+        put("ToolTip.foreground", Color.WHITE);
+        UIManager.put("ToolTip.border", BorderFactory.createEmptyBorder(6, 10, 6, 10));
         put("ScrollPane.background", p.superficie());
         put("Viewport.background", p.superficie());
         UIManager.put("MenuBar.border", BorderFactory.createMatteBorder(0, 0, 1, 0, p.borde()));
