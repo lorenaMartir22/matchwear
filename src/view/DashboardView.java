@@ -13,7 +13,7 @@ import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 
 /*
- * Ventana principal de Kitroom.
+ * Ventana principal de Matchkit.
  * Estructura:
  *   - JMenuBar:       sesión y tema (claro / oscuro)
  *   - Barra lateral:  marca, módulos y usuario conectado
@@ -63,7 +63,7 @@ public class DashboardView extends JFrame {
     }
 
     private void initComponentes() {
-        setTitle("Kitroom: " + usuarioActivo.getNombre());
+        setTitle("Matchkit: " + usuarioActivo.getNombre());
         setIconImage(Iconos.imagenLogo(64));
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(1240, 740);
@@ -78,9 +78,32 @@ public class DashboardView extends JFrame {
         raiz.add(crearCentro(), BorderLayout.CENTER);
         raiz.add(crearFicha(), BorderLayout.EAST);
 
+        instalarAtajos();
         setVisible(true);
         // El foco empieza en la tabla, no en el primer botón de la barra lateral
         tabla.requestFocusInWindow();
+    }
+
+    // Atajos: Ctrl+N nuevo, Ctrl+S guardar y Supr eliminar (solo con el foco en la tabla,
+    // para no borrar un registro al pulsar Supr mientras se escribe en un campo)
+    private void instalarAtajos() {
+        int ctrl = Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx();
+        InputMap teclas = getRootPane().getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW);
+        ActionMap acciones = getRootPane().getActionMap();
+        teclas.put(KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_N, ctrl), "nuevo");
+        teclas.put(KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_S, ctrl), "guardar");
+        acciones.put("nuevo",   accion(btnNuevo));
+        acciones.put("guardar", accion(btnGuardar));
+
+        tabla.getInputMap(JComponent.WHEN_FOCUSED)
+            .put(KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_DELETE, 0), "eliminar");
+        tabla.getActionMap().put("eliminar", accion(btnEliminar));
+    }
+
+    private static Action accion(JButton boton) {
+        return new AbstractAction() {
+            @Override public void actionPerformed(java.awt.event.ActionEvent e) { boton.doClick(); }
+        };
     }
 
     // ---------------------------------------------------------------
@@ -291,10 +314,26 @@ public class DashboardView extends JFrame {
         Paneles.Tarjeta ficha = new Paneles.Tarjeta(new BorderLayout(0, 14));
         ficha.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
 
-        JPanel cabecera = new JPanel(new GridLayout(0, 1, 0, 2));
+        // Cabecera: título a la izquierda y acciones compactas (solo icono) a la derecha
+        btnNuevo    = new Boton("Nuevo (Ctrl+N)", Iconos.de(Iconos.Tipo.NUEVO), Boton.Variante.ICONO);
+        btnGuardar  = new Boton("Guardar (Ctrl+S)", Iconos.de(Iconos.Tipo.GUARDAR), Boton.Variante.ICONO_PRIMARIO);
+        btnEliminar = new Boton("Eliminar (Supr)", Iconos.de(Iconos.Tipo.ELIMINAR), Boton.Variante.ICONO_PELIGRO);
+
+        JPanel acciones = new JPanel(new FlowLayout(FlowLayout.RIGHT, 6, 0));
+        acciones.setOpaque(false);
+        acciones.add(btnNuevo);
+        acciones.add(btnGuardar);
+        acciones.add(btnEliminar);
+
+        JPanel filaTitulo = new JPanel(new BorderLayout(8, 0));
+        filaTitulo.setOpaque(false);
+        filaTitulo.add(new Paneles.Texto("Ficha", Estilo.SUBTITULO), BorderLayout.CENTER);
+        filaTitulo.add(acciones, BorderLayout.EAST);
+
+        JPanel cabecera = new JPanel(new BorderLayout(0, 6));
         cabecera.setOpaque(false);
-        cabecera.add(new Paneles.Texto("Ficha", Estilo.SUBTITULO));
-        cabecera.add(new Paneles.Texto("Elige una fila para editarla.", Estilo.SUAVE));
+        cabecera.add(filaTitulo, BorderLayout.NORTH);
+        cabecera.add(new Paneles.Texto("Elige una fila para editarla.", Estilo.SUAVE), BorderLayout.SOUTH);
         ficha.add(cabecera, BorderLayout.NORTH);
 
         panelFormulario = new JPanel(new GridBagLayout());
@@ -343,25 +382,11 @@ public class DashboardView extends JFrame {
         scrollForm.setOpaque(false);
         ficha.add(scrollForm, BorderLayout.CENTER);
 
-        // Botones de operación
-        btnNuevo    = new Boton("Nuevo", Boton.Variante.SECUNDARIO);
-        btnGuardar  = new Boton("Guardar", Boton.Variante.PRIMARIO);
-        btnEliminar = new Boton("Eliminar", Boton.Variante.PELIGRO);
-
-        JPanel botones = new JPanel(new GridLayout(0, 1, 0, 8));
-        botones.setOpaque(false);
-        JPanel fila = new JPanel(new GridLayout(1, 2, 8, 0));
-        fila.setOpaque(false);
-        fila.add(btnNuevo);
-        fila.add(btnGuardar);
-        botones.add(fila);
-        botones.add(btnEliminar);
-        ficha.add(botones, BorderLayout.SOUTH);
 
         JPanel envoltorio = new JPanel(new BorderLayout());
         envoltorio.setOpaque(false);
         envoltorio.setBorder(BorderFactory.createEmptyBorder(24, 12, 24, 24));
-        envoltorio.setPreferredSize(new Dimension(320, 0));
+        envoltorio.setPreferredSize(new Dimension(340, 0));
         envoltorio.add(ficha, BorderLayout.CENTER);
         return envoltorio;
     }
