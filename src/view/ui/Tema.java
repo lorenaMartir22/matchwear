@@ -5,11 +5,13 @@ import javax.swing.plaf.ColorUIResource;
 import javax.swing.plaf.FontUIResource;
 import javax.swing.plaf.metal.MetalLookAndFeel;
 import java.awt.*;
+import java.io.File;
+import java.io.InputStream;
 import java.util.Arrays;
 import java.util.List;
 
 /*
- * Identidad visual de Dorsal.
+ * Identidad visual de Kitroom.
  * Guarda la paleta activa (clara u oscura) y la tipografía.
  * Los componentes de este paquete leen los colores en el momento de pintar,
  * así que cambiar de tema solo requiere repintar la ventana.
@@ -50,6 +52,9 @@ public final class Tema {
     private static Paleta actual = CLARO;
     private static boolean oscuro = false;
     private static String familia;
+    private static Font oswaldBold;
+    private static Font oswaldMedio;
+    private static boolean fuentesCargadas;
 
     private Tema() {}
 
@@ -90,6 +95,50 @@ public final class Tema {
             }
         }
         return new Font(familia, estilo, Math.round(tamano));
+    }
+
+    /**
+     * Fuente de marcador (Oswald, condensada) para la marca y los títulos.
+     * Va incluida en view/ui/fuentes con su licencia OFL; si no se encuentra,
+     * usa la fuente de la interfaz en negrita.
+     */
+    public static Font display(float tamano) {
+        cargarFuentes();
+        return oswaldBold != null ? oswaldBold.deriveFont(tamano) : fuente(Font.BOLD, tamano);
+    }
+
+    public static Font displayMedio(float tamano) {
+        cargarFuentes();
+        return oswaldMedio != null ? oswaldMedio.deriveFont(tamano) : fuente(Font.BOLD, tamano);
+    }
+
+    private static void cargarFuentes() {
+        if (fuentesCargadas) return;
+        fuentesCargadas = true;
+        oswaldBold  = cargarFuente("Oswald-Bold.ttf");
+        oswaldMedio = cargarFuente("Oswald-Medium.ttf");
+    }
+
+    private static Font cargarFuente(String archivo) {
+        // 1) Desde el classpath (bin/view/ui/fuentes)  2) Desde la carpeta src al ejecutar desde el IDE
+        try (InputStream in = Tema.class.getResourceAsStream("fuentes/" + archivo)) {
+            if (in != null) return registrar(Font.createFont(Font.TRUETYPE_FONT, in));
+        } catch (Exception ignorada) { /* probamos la ruta de archivo */ }
+        for (String ruta : new String[]{"src/view/ui/fuentes/", "view/ui/fuentes/"}) {
+            File f = new File(ruta + archivo);
+            if (f.exists()) {
+                try {
+                    return registrar(Font.createFont(Font.TRUETYPE_FONT, f));
+                } catch (Exception ignorada) { /* siguiente ruta */ }
+            }
+        }
+        System.err.println("Fuente no encontrada: " + archivo + " (se usará la del sistema)");
+        return null;
+    }
+
+    private static Font registrar(Font f) {
+        GraphicsEnvironment.getLocalGraphicsEnvironment().registerFont(f);
+        return f;
     }
 
     public static Color hex(String h) {
