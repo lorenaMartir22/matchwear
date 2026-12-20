@@ -1,4 +1,40 @@
-# Documentación del Proyecto — Tienda de Ropa Deportiva de Fútbol
+<div align="center">
+
+# Dorsal
+
+**Gestión de una tienda de equipaciones de fútbol: camisetas, chándales, clientes y pedidos.**
+
+Aplicación de escritorio en Java (Swing) con arquitectura MVC, patrón DAO y MySQL.
+
+![Java](https://img.shields.io/badge/Java-17-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
+![Swing](https://img.shields.io/badge/Swing-UI-1B7F4B?style=flat-square)
+![MySQL](https://img.shields.io/badge/MySQL-8-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![MVC](https://img.shields.io/badge/Arquitectura-MVC%20%2B%20DAO-13211A?style=flat-square)
+
+</div>
+
+![Panel principal de Dorsal](docs/capturas/dashboard.png)
+
+<p align="center">
+  <img src="docs/capturas/login.png" width="49%" alt="Pantalla de inicio de sesión" />
+  <img src="docs/capturas/dashboard-oscuro.png" width="49%" alt="Panel en modo oscuro" />
+</p>
+
+<sub>Las capturas usan datos de ejemplo.</sub>
+
+---
+
+## Identidad visual
+
+Dorsal toma su nombre del número de la espalda de una camiseta, el dato que más se personaliza en la tienda. La interfaz está hecha en **Swing puro, sin librerías externas**: el paquete `view.ui` define el tema y los componentes.
+
+| Elemento | Decisión |
+|---|---|
+| Colores | Verde césped para la acción principal, "noche de estadio" en la barra lateral, amarillo tarjeta para avisos y rojo tarjeta para borrar |
+| Temas | Claro y oscuro, se cambian en el menú **Tema** sin reiniciar la ventana |
+| Tipografía | Segoe UI en Windows (o la mejor sans-serif disponible) |
+| Iconos | Dibujados con Java2D: se ven nítidos a cualquier tamaño y cambian de color con el tema |
+| Componentes | Botones, campos con texto de ejemplo, desplegables, tabla con filas alternas y barras de desplazamiento finas |
 
 ---
 
@@ -25,7 +61,8 @@ Proporcionar una herramienta de gestión interna que permita a empleados y admin
 | Gestión de Chándales | CRUD completo con filtro por tipo (Entrenamiento / Casual) |
 | Gestión de Pedidos | Creación de pedidos con múltiples líneas de producto y transacción atómica |
 | Gestión de Usuarios | Listado, modificación y eliminación de usuarios registrados |
-| Dashboard adaptativo | Interfaz principal con módulos de navegación y formulario CRUD dinámico |
+| Dashboard adaptativo | Barra lateral de módulos, tabla con contador de registros y ficha CRUD dinámica |
+| Tema claro / oscuro | Cambio de tema desde el menú, aplicado al momento en todas las ventanas |
 
 ---
 
@@ -95,7 +132,13 @@ src/
  └── view/                            — Ventanas Swing
       ├── LoginView.java
       ├── RegistroView.java
-      └── DashboardView.java
+      ├── DashboardView.java
+      └── ui/                         — Tema y componentes de Dorsal
+           ├── Tema.java              — Paletas clara y oscura, tipografía
+           ├── Boton.java             — Botones (principal, secundario, peligro, navegación, enlace)
+           ├── Campos.java            — Campos de texto, contraseña y desplegable
+           ├── Paneles.java           — Paneles, textos, tabla y barras de desplazamiento
+           └── Iconos.java            — Logo e iconos dibujados con Java2D
 ```
 
 ### Decisiones técnicas destacadas
@@ -244,7 +287,7 @@ CREATE TABLE lineas_pedido (
 
 ### Paso 1 — Configurar la base de datos
 
-1. Inicia tu servidor MySQL (por defecto en el puerto `3307` según la configuración del proyecto).
+1. Inicia tu servidor MySQL (por defecto en el puerto `3306`, como indica `ConexionDB.java`).
 2. Abre un cliente MySQL (MySQL Workbench, DBeaver o terminal).
 3. Copia y ejecuta el **script SQL completo** del apartado anterior.
 4. Verifica que se han creado las 7 tablas en el esquema `proyecto_java`.
@@ -254,7 +297,7 @@ CREATE TABLE lineas_pedido (
 Abre el archivo `src/db/ConexionDB.java` y ajusta los parámetros si tu entorno es distinto:
 
 ```java
-private static final String URL  = "jdbc:mysql://localhost:3307/proyecto_java";
+private static final String URL  = "jdbc:mysql://localhost:3306/proyecto_java";
 private static final String USER = "root";
 private static final String PASS = "admin";
 ```
@@ -281,9 +324,9 @@ private static final String PASS = "admin";
 
 Como la base de datos está vacía, primero debes registrar un usuario:
 
-1. En la pantalla de Login, haz clic en **¿No tienes cuenta? Regístrate aquí**.
-2. Selecciona el rol **EMPLEADO**, rellena todos los campos y pulsa **Registrar**.
-3. Vuelve al Login e inicia sesión con las credenciales recién creadas.
+1. En la pantalla de Login, pulsa **Regístrate**.
+2. Selecciona el rol **EMPLEADO**, rellena todos los campos y pulsa **Crear cuenta**.
+3. Vuelve al inicio de sesión y entra con las credenciales recién creadas.
 4. Accederás al **Dashboard principal** con todos los módulos disponibles.
 
 ### Estructura de navegación de la aplicación
@@ -291,11 +334,11 @@ Como la base de datos está vacía, primero debes registrar un usuario:
 ```
 Login
  ├── [Credenciales correctas] ──▶ Dashboard
- │                                  ├── 👤 Clientes
- │                                  ├── 👕 Camisetas  (CRUD completo)
- │                                  ├── 🧥 Chándales  (CRUD completo)
- │                                  ├── 📦 Pedidos
- │                                  └── 🔑 Usuarios
+ │                                  ├── Clientes
+ │                                  ├── Camisetas  (CRUD completo)
+ │                                  ├── Chándales  (CRUD completo)
+ │                                  ├── Pedidos
+ │                                  └── Usuarios
  └── [¿No tienes cuenta?] ──▶ Registro
                                   ├── Rol CLIENTE  (dirección + teléfono)
                                   └── Rol EMPLEADO (puesto + fecha contratación)
