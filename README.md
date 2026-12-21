@@ -1,217 +1,272 @@
 <div align="center">
 
-# Matchwear
+<img src="docs/banner.png" alt="Matchwear: kit store management for football clubs" width="100%" />
 
-**Todo el material del club, en su sitio.**
+<br />
 
-Gestión de una tienda de equipaciones de fútbol: camisetas, chándales, clientes y pedidos.
+![Java](https://img.shields.io/badge/Java-17-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![Swing](https://img.shields.io/badge/Swing-Desktop%20UI-1B7F4B?style=for-the-badge)
+![MySQL](https://img.shields.io/badge/MySQL-8-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![Architecture](https://img.shields.io/badge/MVC%20%2B%20DAO-Architecture-0F241A?style=for-the-badge)
 
-Aplicación de escritorio en Java (Swing) con arquitectura MVC, patrón DAO y MySQL.
+**A desktop app to run a football kit store: shirts, tracksuits, customers and orders, all in one place.**
 
-![Java](https://img.shields.io/badge/Java-17-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
-![Swing](https://img.shields.io/badge/Swing-UI-1B7F4B?style=flat-square)
-![MySQL](https://img.shields.io/badge/MySQL-8-4479A1?style=flat-square&logo=mysql&logoColor=white)
-![MVC](https://img.shields.io/badge/Arquitectura-MVC%20%2B%20DAO-13211A?style=flat-square)
+[Features](#features) · [Screenshots](#screenshots) · [Getting started](#getting-started) · [Architecture](#architecture) · [Database](#database)
 
 </div>
 
-![Panel principal de Matchwear](docs/capturas/dashboard.png)
-
-<p align="center">
-  <img src="docs/capturas/login.png" width="49%" alt="Pantalla de inicio de sesión" />
-  <img src="docs/capturas/dashboard-oscuro.png" width="49%" alt="Panel en modo oscuro" />
-</p>
-
-<sub>Las capturas usan datos de ejemplo.</sub>
-
 ---
 
-## Identidad visual
+<img src="docs/screenshots/dashboard.png" alt="Matchwear dashboard showing the shirts module" width="100%" />
 
-*Matchwear* es la ropa con la que un equipo sale a jugar. Aquí es donde la tienda tiene controlado todo ese material: camisetas, chándales, clientes y pedidos. La interfaz está hecha en **Swing puro, sin librerías externas**: el paquete `view.ui` define el tema y los componentes.
+<sub>Screenshots use sample data. The interface is in Spanish.</sub>
 
-| Elemento | Decisión |
+## Features
+
+| | |
 |---|---|
-| Césped | La barra lateral y la pantalla de inicio son un campo visto desde arriba: franjas de césped segado y líneas de cal (círculo central, áreas, medio campo) dibujadas con Java2D |
-| Colores | Verde césped para la acción principal, "noche de estadio" para el campo, amarillo tarjeta para avisos y rojo tarjeta para borrar |
-| Tipografía | [Oswald](https://github.com/googlefonts/OswaldFont), condensada como los dorsales y los marcadores, para la marca y los títulos; Segoe UI (o la mejor sans-serif disponible) para el resto |
-| Marcador | El número de registros de cada módulo se muestra como un marcador de estadio |
-| Logo | Una camiseta con el 10 y el cuello en amarillo tarjeta, dibujada en código; también es el icono de las ventanas |
-| Acciones | Botones compactos solo con icono en la ficha (nuevo, guardar, eliminar), con el nombre al pasar el ratón; eliminar se rellena de rojo solo al pasar por encima |
-| Atajos | `Ctrl+N` nuevo, `Ctrl+S` guardar y `Supr` eliminar (con la tabla seleccionada) |
-| Temas | Claro y oscuro, se cambian en el menú **Tema** sin reiniciar la ventana |
+| **Sign in and sign up** | Credential check on login, and a sign-up form that adapts its fields to the chosen role (customer or employee) |
+| **Shirts** | Full CRUD with search by team and stock control |
+| **Tracksuits** | Full CRUD with a filter by type (training or casual) |
+| **Orders** | Orders with several product lines, saved in a single atomic transaction |
+| **Customers and users** | List, edit and delete registered users |
+| **Adaptive dashboard** | Sidebar modules, a table with a live record count and a detail card whose form changes with each module |
+| **Light and dark themes** | Switch from the *Tema* menu; every open window updates instantly |
+| **Keyboard shortcuts** | `Ctrl+N` new, `Ctrl+S` save, `Delete` removes the selected row |
 
----|---|
-| Colores | Verde césped para la acción principal, "noche de estadio" en la barra lateral, amarillo tarjeta para avisos y rojo tarjeta para borrar |
-| Temas | Claro y oscuro, se cambian en el menú **Tema** sin reiniciar la ventana |
-| Tipografía | Segoe UI en Windows (o la mejor sans-serif disponible) |
-| Iconos | Dibujados con Java2D: se ven nítidos a cualquier tamaño y cambian de color con el tema |
-| Componentes | Botones, campos con texto de ejemplo, desplegables, tabla con filas alternas y barras de desplazamiento finas |
+## Screenshots
 
----
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/login.png" alt="Login screen with a football pitch brand panel" /></td>
+    <td width="50%"><img src="docs/screenshots/dashboard-dark.png" alt="Dashboard in dark mode" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Login: the brand sits in the centre circle</sub></td>
+    <td align="center"><sub>Dark mode</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/dashboard-empty.png" alt="Dashboard before choosing a module" /></td>
+    <td width="50%"><img src="docs/screenshots/sign-up.png" alt="Sign-up form" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Empty state before choosing a module</sub></td>
+    <td align="center"><sub>Sign-up form, adapted to the role</sub></td>
+  </tr>
+</table>
 
-## 1. Descripción General del Proyecto
+## Visual identity
 
-### Dominio elegido
-El proyecto consiste en una **aplicación de escritorio** desarrollada en Java para la gestión integral de una **tienda de ropa deportiva de fútbol**. La tienda comercializa dos tipos de productos: camisetas de equipos y chándales (de entrenamiento o casual).
+*Matchwear* is the kit a team walks out in. The whole interface is built with **plain Swing and no external UI libraries**: the `view.ui` package holds the theme and every custom component.
 
-### Objetivo de la aplicación
-Proporcionar una herramienta de gestión interna que permita a empleados y administradores:
+![Pitch green](https://img.shields.io/badge/%231B7F4B-Pitch%20green-1B7F4B?style=flat-square)
+![Stadium night](https://img.shields.io/badge/%230F241A-Stadium%20night-0F241A?style=flat-square)
+![Yellow card](https://img.shields.io/badge/%23F2C230-Yellow%20card-F2C230?style=flat-square)
+![Red card](https://img.shields.io/badge/%23C2343C-Red%20card-C2343C?style=flat-square)
+![Chalk](https://img.shields.io/badge/%23F3F6F2-Chalk-F3F6F2?style=flat-square)
 
-- Registrar y autenticar usuarios con distintos roles (Cliente / Empleado).
-- Gestionar el catálogo de productos (camisetas y chándales) con control de stock.
-- Registrar pedidos de clientes compuestos por uno o varios productos.
-- Consultar listados completos con información cruzada de clientes, productos y pedidos.
-
-### Funcionalidades principales
-
-| Funcionalidad | Descripción |
+| Element | Decision |
 |---|---|
-| Login | Autenticación de usuarios con validación de credenciales |
-| Registro dinámico | Formulario que adapta sus campos según el rol elegido (Cliente / Empleado) |
-| Gestión de Camisetas | CRUD completo con búsqueda por equipo y control de stock |
-| Gestión de Chándales | CRUD completo con filtro por tipo (Entrenamiento / Casual) |
-| Gestión de Pedidos | Creación de pedidos con múltiples líneas de producto y transacción atómica |
-| Gestión de Usuarios | Listado, modificación y eliminación de usuarios registrados |
-| Dashboard adaptativo | Barra lateral de módulos, tabla con contador de registros y ficha CRUD dinámica |
-| Tema claro / oscuro | Cambio de tema desde el menú, aplicado al momento en todas las ventanas |
+| **Pitch** | The login panel and the sidebar are a pitch seen from above: mowed-grass stripes and chalk lines (centre circle, boxes, halfway line) drawn with Java2D |
+| **Colours** | Pitch green for the main action, stadium night for the pitch, yellow card for warnings, red card for deleting |
+| **Type** | [Oswald](https://github.com/googlefonts/OswaldFont), condensed like shirt numbers and scoreboards, for the brand and titles; Segoe UI (or the best available sans-serif) for everything else |
+| **Scoreboard** | Each module shows its record count as a stadium scoreboard |
+| **Logo** | A shirt with the number 10 and a yellow-card collar, drawn in code; it is also the window icon |
+| **Actions** | Compact icon-only buttons (new, save, delete) with tooltips; delete stays outlined until hovered so it is never the default gesture |
+| **Accessibility** | Visible keyboard focus, accessible names on icon buttons, readable contrast in both themes |
 
----
+## Getting started
 
-## 2. Arquitectura y Estructura del Proyecto
+### Requirements
 
-### Arquitectura MVC (Modelo - Vista - Controlador)
+| Tool | Version |
+|---|---|
+| Java JDK | 17 or newer |
+| MySQL Server | 8.0 |
+| JDBC driver | mysql-connector-j 8.x |
+| IDE | VS Code (Java Extension Pack), IntelliJ IDEA or Eclipse |
 
-La aplicación sigue estrictamente el patrón **MVC**, separando responsabilidades en tres capas:
+### 1. Create the database
 
-- **Modelo (`model`, `dto`):** representa los datos y entidades del dominio.
-- **Vista (`view`):** contiene las ventanas Swing, sin lógica de negocio.
-- **Controlador (`controller`):** gestiona los eventos de la vista y coordina las operaciones con la capa DAO.
+Start MySQL (port `3306` by default) and run the SQL script from the [Database](#database) section in MySQL Workbench, DBeaver or the terminal. It creates the `proyecto_java` schema with 7 tables.
 
-La comunicación entre capas sigue siempre la dirección:
+### 2. Configure the connection
+
+Edit `src/db/ConexionDB.java` if your setup is different:
+
+```java
+private static final String URL  = "jdbc:mysql://localhost:3306/proyecto_java";
+private static final String USER = "root";
+private static final String PASS = "admin";
+```
+
+### 3. Add the JDBC driver
+
+- **VS Code:** put the `.jar` in a `lib/` folder (it is picked up by `.vscode/settings.json`) or add it under *Java Projects → Referenced Libraries*.
+- **IntelliJ IDEA:** `File → Project Structure → Libraries → + → From Maven` and search for `com.mysql:mysql-connector-j`.
+- **Eclipse:** download the `.jar` from [dev.mysql.com](https://dev.mysql.com/downloads/connector/j/), then `Build Path → Add External Archives`.
+
+### 4. Run
+
+Run `src/Main.java`. The login window opens.
+
+### 5. First sign-in
+
+The database starts empty, so create a user first: click **Regístrate**, choose the **EMPLEADO** role, fill in the form and click **Crear cuenta**. Then sign in with those credentials.
+
+```mermaid
+flowchart LR
+    L[Login] -->|valid credentials| D[Dashboard]
+    L -->|no account yet| R[Sign up]
+    R -->|CLIENTE| RC[Address + phone]
+    R -->|EMPLEADO| RE[Job title + hire date]
+    D --> C[Customers]
+    D --> S[Shirts]
+    D --> T[Tracksuits]
+    D --> O[Orders]
+    D --> U[Users]
+```
+
+## Architecture
+
+The app follows **MVC** with a **DAO** layer, and data always flows in one direction:
 
 ```
-Vista → Controlador → DAO → Base de Datos
+View  →  Controller  →  DAO  →  MySQL
 ```
 
-### Patrón DAO (Data Access Object)
+- **Model** (`model`, `dto`): domain entities and transfer objects for JOIN queries.
+- **View** (`view`): passive Swing windows with no business logic. `view.ui` holds the theme and components.
+- **Controller** (`controller`): handles view events and coordinates the DAOs.
+- **DAO** (`dao`): one interface and one implementation per entity, so controllers depend on the contract, not the SQL.
 
-Cada entidad de base de datos tiene:
+**Technical highlights**
 
-- Una **interfaz** (`EntidadDAO`) que define el contrato de operaciones.
-- Una **implementación concreta** (`EntidadDAOImpl`) que ejecuta las consultas SQL usando `PreparedStatement` y `try-with-resources`.
+- `PreparedStatement` everywhere: no query concatenates user input.
+- `try-with-resources` for every `Connection`, `PreparedStatement` and `ResultSet`.
+- Manual transactions (`setAutoCommit(false)`, `commit`, `rollback`) for inserts that touch several tables.
+- Batch inserts for order lines, and DTOs to keep JOIN results apart from the domain model.
+- Java 17 features such as switch expressions and records.
 
-Esto permite que los controladores dependan de la interfaz, no de la implementación concreta, facilitando el mantenimiento y la escalabilidad.
-
-### Estructura de paquetes
+<details>
+<summary><b>Project structure</b></summary>
 
 ```
 src/
- ├── Main.java                        — Punto de entrada (lanza LoginView en el EDT)
- │
+ ├── Main.java                        Entry point: installs the theme and opens the login on the EDT
  ├── db/
- │    └── ConexionDB.java             — Gestión de la conexión JDBC a MySQL
- │
- ├── model/                           — POJOs de dominio
- │    ├── Usuario.java                — Clase base con atributos comunes
- │    ├── Cliente.java                — Hereda de Usuario; añade dirección y teléfono
- │    ├── Empleado.java               — Hereda de Usuario; añade puesto y fecha contratación
- │    ├── Camiseta.java               — Entidad principal de producto
- │    ├── Chandal.java                — Segunda entidad de producto
- │    ├── Pedido.java                 — Cabecera del pedido
- │    └── LineaPedido.java            — Línea de detalle de un pedido
- │
- ├── dto/                             — Objetos de transferencia para consultas con JOIN
- │    ├── PedidoDetalleDTO.java       — Pedido + datos del cliente
- │    ├── LineaPedidoDetalleDTO.java  — Línea + descripción del producto
- │    └── ClienteResumenDTO.java      — Datos planos de cliente para vistas
- │
- ├── dao/                             — Capa de acceso a datos
- │    ├── UsuarioDAO.java             — Interfaz
- │    ├── UsuarioDAOImpl.java         — Implementación con transacción manual
- │    ├── CamisetaDAO.java            — Interfaz
- │    ├── CamisetaDAOImpl.java
- │    ├── ChandalDAO.java             — Interfaz
- │    ├── ChandalDAOImpl.java
- │    ├── PedidoDAO.java              — Interfaz
- │    └── PedidoDAOImpl.java          — Inserción por batch + UNION JOIN
- │
- ├── controller/                      — Lógica de negocio y eventos
+ │    └── ConexionDB.java             JDBC connection to MySQL
+ ├── model/                           Domain POJOs
+ │    ├── Usuario.java                Base user
+ │    ├── Cliente.java                Customer: shipping address and phone
+ │    ├── Empleado.java               Employee: job title and hire date
+ │    ├── Camiseta.java               Shirt
+ │    ├── Chandal.java                Tracksuit
+ │    ├── Pedido.java                 Order header
+ │    └── LineaPedido.java            Order line
+ ├── dto/                             Transfer objects for JOIN queries
+ │    ├── PedidoDetalleDTO.java
+ │    ├── LineaPedidoDetalleDTO.java
+ │    └── ClienteResumenDTO.java
+ ├── dao/                             Data access: interface + implementation per entity
+ │    ├── UsuarioDAO / UsuarioDAOImpl
+ │    ├── CamisetaDAO / CamisetaDAOImpl
+ │    ├── ChandalDAO / ChandalDAOImpl
+ │    └── PedidoDAO / PedidoDAOImpl
+ ├── controller/
  │    ├── LoginController.java
  │    ├── RegistroController.java
  │    └── DashboardController.java
- │
- └── view/                            — Ventanas Swing
+ └── view/
       ├── LoginView.java
       ├── RegistroView.java
       ├── DashboardView.java
-      └── ui/                         — Tema y componentes de Matchwear
-           ├── Tema.java              — Paletas clara y oscura, tipografía
-           ├── Boton.java             — Botones (principal, secundario, peligro, navegación, enlace)
-           ├── Campos.java            — Campos de texto, contraseña y desplegable
-           ├── Paneles.java           — Césped, marcador, paneles, tabla y barras de desplazamiento
-           ├── Iconos.java            — Logo e iconos dibujados con Java2D
-           └── fuentes/               — Oswald (licencia SIL OFL 1.1, ver OFL.txt)
+      └── ui/                         Matchwear theme and components
+           ├── Tema.java              Light and dark palettes, fonts
+           ├── Boton.java             Buttons: primary, secondary, danger, nav, link, icon-only
+           ├── Campos.java            Text, password and combo fields
+           ├── Paneles.java           Pitch, scoreboard, panels, table and scroll bars
+           ├── Iconos.java            Logo and icons drawn with Java2D
+           └── fuentes/               Oswald (SIL OFL 1.1)
 ```
 
-### Decisiones técnicas destacadas
+</details>
 
-- **Java 17+** con uso de switch expressions y `var` donde aplica.
-- **`PreparedStatement` exclusivo:** ninguna consulta concatena variables de usuario.
-- **`try-with-resources`** en todos los bloques que abren `Connection`, `PreparedStatement` o `ResultSet`.
-- **Transacciones manuales** (`setAutoCommit(false)` + `commit` + `rollback`) en inserciones que afectan a varias tablas.
-- **DTOs** para desacoplar los resultados de consultas JOIN del modelo de dominio.
-- Las vistas son **completamente pasivas**: no contienen lógica de negocio.
+## Database
 
----
+Users use **joined table inheritance**: shared fields live in `usuarios`, and `clientes` and `empleados` extend it with the same primary key. Order lines are **polymorphic**: `tipo_producto` says whether `id_producto` points to a shirt or a tracksuit, and the DAO layer enforces that link.
 
-## 3. Modelo de Base de Datos
+```mermaid
+erDiagram
+    USUARIOS ||--o| CLIENTES : "is a"
+    USUARIOS ||--o| EMPLEADOS : "is a"
+    CLIENTES ||--o{ PEDIDOS : places
+    PEDIDOS ||--|{ LINEAS_PEDIDO : contains
+    CAMISETAS ||--o{ LINEAS_PEDIDO : "CAMISETA lines"
+    CHANDALES ||--o{ LINEAS_PEDIDO : "CHANDAL lines"
 
-### Diagrama de tablas y relaciones
-
+    USUARIOS {
+        int id PK
+        string username
+        string email
+        string nombre
+        string apellidos
+        string dni
+        enum rol
+    }
+    CLIENTES {
+        int id PK
+        string direccion_envio
+        string telefono_contacto
+    }
+    EMPLEADOS {
+        int id PK
+        string puesto
+        date fecha_contratacion
+    }
+    CAMISETAS {
+        int id PK
+        string equipo
+        string temporada
+        string talla
+        string dorsal_nombre
+        decimal precio
+        int stock_disponible
+    }
+    CHANDALES {
+        int id PK
+        string equipo
+        string temporada
+        string talla
+        enum tipo
+        decimal precio
+        int stock_disponible
+    }
+    PEDIDOS {
+        int id PK
+        int id_cliente FK
+        datetime fecha_compra
+        decimal precio_total
+    }
+    LINEAS_PEDIDO {
+        int id PK
+        int id_pedido FK
+        enum tipo_producto
+        int id_producto
+        int cantidad
+        decimal precio_unidad
+        decimal subtotal
+    }
 ```
-usuarios (tabla base)
-    │
-    ├──▶ clientes  (id FK → usuarios.id, ON DELETE CASCADE)
-    └──▶ empleados (id FK → usuarios.id, ON DELETE CASCADE)
 
-camisetas ──┐
-            ├──▶ lineas_pedido (tipo_producto + id_producto, integridad gestionada en DAO)
-chandales ──┘
-                    │
-                    └──▶ pedidos (id_pedido FK, ON DELETE CASCADE)
-                                │
-                                └──▶ clientes (id_cliente FK, ON DELETE CASCADE)
-```
-
-### Herencia: Joined Table Inheritance
-
-Se aplica el patrón **Joined Table Inheritance**: los atributos comunes a todo usuario se almacenan en `usuarios`, y los específicos de cada subtipo en tablas hijas (`clientes`, `empleados`) que comparten la misma clave primaria.
-
-```
-usuarios          clientes              empleados
-─────────         ────────────          ──────────────────
-id (PK)    ◀──── id (PK, FK)    id (PK, FK) ────▶ id (PK)
-username          direccion_envio       puesto
-password          telefono_contacto     fecha_contratacion
-email
-nombre
-apellidos
-dni
-rol (ENUM)
-```
-
-### Pedidos con múltiples productos (diseño polimórfico)
-
-Para soportar pedidos con camisetas y chándales mezclados, se usa una tabla `lineas_pedido` con los campos `tipo_producto` (ENUM) e `id_producto` (INT), que apunta a `camisetas` o `chandales` según el valor del ENUM. La integridad referencial en este caso se gestiona en la capa DAO.
-
-### Script SQL completo
+<details>
+<summary><b>SQL script</b></summary>
 
 ```sql
 CREATE DATABASE IF NOT EXISTS proyecto_java;
 USE proyecto_java;
 
--- Tabla Base
+-- Base table
 CREATE TABLE usuarios (
     id        INT AUTO_INCREMENT PRIMARY KEY,
     username  VARCHAR(50)  NOT NULL UNIQUE,
@@ -223,7 +278,7 @@ CREATE TABLE usuarios (
     rol       ENUM('CLIENTE', 'EMPLEADO') NOT NULL
 );
 
--- Tabla Hija: clientes
+-- Child table: customers
 CREATE TABLE clientes (
     id                INT          PRIMARY KEY,
     direccion_envio   VARCHAR(255) NOT NULL,
@@ -231,7 +286,7 @@ CREATE TABLE clientes (
     FOREIGN KEY (id) REFERENCES usuarios(id) ON DELETE CASCADE
 );
 
--- Tabla Hija: empleados
+-- Child table: employees
 CREATE TABLE empleados (
     id                 INT          PRIMARY KEY,
     puesto             VARCHAR(100) NOT NULL,
@@ -239,7 +294,7 @@ CREATE TABLE empleados (
     FOREIGN KEY (id) REFERENCES usuarios(id) ON DELETE CASCADE
 );
 
--- Entidad Principal: camisetas
+-- Main product: shirts
 CREATE TABLE camisetas (
     id               INT AUTO_INCREMENT PRIMARY KEY,
     equipo           VARCHAR(100)  NOT NULL,
@@ -250,7 +305,7 @@ CREATE TABLE camisetas (
     stock_disponible INT           NOT NULL DEFAULT 0
 );
 
--- Segunda entidad de producto: chandales
+-- Second product: tracksuits
 CREATE TABLE chandales (
     id                INT AUTO_INCREMENT PRIMARY KEY,
     equipo            VARCHAR(100)  NOT NULL,
@@ -263,7 +318,7 @@ CREATE TABLE chandales (
     stock_disponible  INT           NOT NULL DEFAULT 0
 );
 
--- Cabecera del pedido
+-- Order header
 CREATE TABLE pedidos (
     id           INT AUTO_INCREMENT PRIMARY KEY,
     id_cliente   INT           NOT NULL,
@@ -272,7 +327,7 @@ CREATE TABLE pedidos (
     FOREIGN KEY (id_cliente) REFERENCES clientes(id) ON DELETE CASCADE
 );
 
--- Líneas de pedido (relación N:M polimórfica)
+-- Order lines (polymorphic N:M)
 CREATE TABLE lineas_pedido (
     id            INT AUTO_INCREMENT PRIMARY KEY,
     id_pedido     INT           NOT NULL,
@@ -285,80 +340,21 @@ CREATE TABLE lineas_pedido (
 );
 ```
 
----
+</details>
 
-## 4. Instrucciones de Instalación y Ejecución
+## Roadmap
 
-### Requisitos previos
+- [ ] Hash passwords before storing them (BCrypt or PBKDF2)
+- [ ] Read database credentials from environment variables
+- [ ] Search and filters in every module
+- [ ] Export orders to CSV
 
-| Herramienta | Versión mínima |
-|---|---|
-| Java JDK | 17 |
-| MySQL Server | 8.0 |
-| IDE recomendado | IntelliJ IDEA / Eclipse |
-| Conector JDBC | mysql-connector-j 8.x |
+## Author
 
-### Paso 1 — Configurar la base de datos
+Made by **Lorena Mártir Moreno**, web development student (DAW) at IES Francisco Ayala, Granada.
 
-1. Inicia tu servidor MySQL (por defecto en el puerto `3306`, como indica `ConexionDB.java`).
-2. Abre un cliente MySQL (MySQL Workbench, DBeaver o terminal).
-3. Copia y ejecuta el **script SQL completo** del apartado anterior.
-4. Verifica que se han creado las 7 tablas en el esquema `proyecto_java`.
+[![GitHub](https://img.shields.io/badge/GitHub-lorenaMartir22-181717?style=flat-square&logo=github)](https://github.com/lorenaMartir22)
 
-### Paso 2 — Configurar la conexión
+## Credits
 
-Abre el archivo `src/db/ConexionDB.java` y ajusta los parámetros si tu entorno es distinto:
-
-```java
-private static final String URL  = "jdbc:mysql://localhost:3306/proyecto_java";
-private static final String USER = "root";
-private static final String PASS = "admin";
-```
-
-### Paso 3 — Añadir el conector JDBC al proyecto
-
-**En IntelliJ IDEA:**
-1. `File` → `Project Structure` → `Libraries` → `+` → `From Maven`.
-2. Busca `mysql:mysql-connector-j:8.x.x` y añádelo.
-
-**En Eclipse:**
-1. Descarga el `.jar` desde [dev.mysql.com/downloads/connector/j](https://dev.mysql.com/downloads/connector/j/).
-2. Click derecho sobre el proyecto → `Build Path` → `Add External Archives`.
-3. Selecciona el `.jar` descargado.
-
-### Paso 4 — Compilar y ejecutar
-
-1. Abre el proyecto en tu IDE.
-2. Localiza la clase `src/Main.java`.
-3. Ejecuta el método `main`.
-4. Se abrirá la ventana de **Login**.
-
-### Paso 5 — Primer acceso
-
-Como la base de datos está vacía, primero debes registrar un usuario:
-
-1. En la pantalla de Login, pulsa **Regístrate**.
-2. Selecciona el rol **EMPLEADO**, rellena todos los campos y pulsa **Crear cuenta**.
-3. Vuelve al inicio de sesión y entra con las credenciales recién creadas.
-4. Accederás al **Dashboard principal** con todos los módulos disponibles.
-
-### Estructura de navegación de la aplicación
-
-```
-Login
- ├── [Credenciales correctas] ──▶ Dashboard
- │                                  ├── Clientes
- │                                  ├── Camisetas  (CRUD completo)
- │                                  ├── Chándales  (CRUD completo)
- │                                  ├── Pedidos
- │                                  └── Usuarios
- └── [¿No tienes cuenta?] ──▶ Registro
-                                  ├── Rol CLIENTE  (dirección + teléfono)
-                                  └── Rol EMPLEADO (puesto + fecha contratación)
-```
-
----
-
-## Créditos
-
-- Fuente **Oswald** © The Oswald Project Authors, bajo licencia [SIL Open Font License 1.1](src/view/ui/fuentes/OFL.txt).
+- **Oswald** font © The Oswald Project Authors, licensed under the [SIL Open Font License 1.1](src/view/ui/fuentes/OFL.txt).
