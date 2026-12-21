@@ -55,26 +55,6 @@
   </tr>
 </table>
 
-## Visual identity
-
-*Matchwear* is the kit a team walks out in. The whole interface is built with **plain Swing and no external UI libraries**: the `view.ui` package holds the theme and every custom component.
-
-![Pitch green](https://img.shields.io/badge/%231B7F4B-Pitch%20green-1B7F4B?style=flat-square)
-![Stadium night](https://img.shields.io/badge/%230F241A-Stadium%20night-0F241A?style=flat-square)
-![Yellow card](https://img.shields.io/badge/%23F2C230-Yellow%20card-F2C230?style=flat-square)
-![Red card](https://img.shields.io/badge/%23C2343C-Red%20card-C2343C?style=flat-square)
-![Chalk](https://img.shields.io/badge/%23F3F6F2-Chalk-F3F6F2?style=flat-square)
-
-| Element | Decision |
-|---|---|
-| **Pitch** | The login panel and the sidebar are a pitch seen from above: mowed-grass stripes and chalk lines (centre circle, boxes, halfway line) drawn with Java2D |
-| **Colours** | Pitch green for the main action, stadium night for the pitch, yellow card for warnings, red card for deleting |
-| **Type** | [Oswald](https://github.com/googlefonts/OswaldFont), condensed like shirt numbers and scoreboards, for the brand and titles; Segoe UI (or the best available sans-serif) for everything else |
-| **Scoreboard** | Each module shows its record count as a stadium scoreboard |
-| **Logo** | A shirt with the number 10 and a yellow-card collar, drawn in code; it is also the window icon |
-| **Actions** | Compact icon-only buttons (new, save, delete) with tooltips; delete stays outlined until hovered so it is never the default gesture |
-| **Accessibility** | Visible keyboard focus, accessible names on icon buttons, readable contrast in both themes |
-
 ## Getting started
 
 ### Requirements
