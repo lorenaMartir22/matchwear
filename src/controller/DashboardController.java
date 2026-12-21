@@ -85,21 +85,21 @@ public class DashboardController {
 
         switch (modulo) {
             case "CLIENTES"  -> {
-                vista.setTituloModulo("👤 Gestión de Clientes");
+                vista.setTituloModulo("Clientes");
                 vista.configurarFormulario(new String[]{
                     "Nombre completo", "DNI", "Email", "Teléfono", "Dirección envío"
                 });
                 cargarTablaClientes();
             }
             case "CAMISETAS" -> {
-                vista.setTituloModulo("👕 Gestión de Camisetas");
+                vista.setTituloModulo("Camisetas");
                 vista.configurarFormulario(new String[]{
                     "Equipo", "Temporada", "Talla", "Dorsal/Nombre", "Precio", "Stock"
                 });
                 cargarTablaCamisetas();
             }
             case "CHANDALES" -> {
-                vista.setTituloModulo("🧥 Gestión de Chándales");
+                vista.setTituloModulo("Chándales");
                 vista.configurarFormulario(new String[]{
                     "Equipo", "Temporada", "Talla", "Tipo (ENTRENAMIENTO/CASUAL)",
                     "Chaqueta (true/false)", "Pantalón (true/false)", "Precio", "Stock"
@@ -107,7 +107,7 @@ public class DashboardController {
                 cargarTablaChandales();
             }
             case "PEDIDOS"   -> {
-                vista.setTituloModulo("📦 Gestión de Pedidos");
+                vista.setTituloModulo("Pedidos");
                 vista.configurarFormulario(new String[]{
                     "ID Cliente", "ID Producto", "Cantidad", "Precio Unidad"
                 });
@@ -115,7 +115,7 @@ public class DashboardController {
                 cargarTablaPedidos();
             }
             case "USUARIOS"  -> {
-                vista.setTituloModulo("🔑 Gestión de Usuarios");
+                vista.setTituloModulo("Usuarios");
                 vista.configurarFormulario(new String[]{
                     "Username", "Email", "Nombre", "Apellidos", "DNI"
                 });
@@ -441,14 +441,7 @@ public class DashboardController {
     }
 
     private void aplicarTema(boolean oscuro) {
-        try {
-            String laf = oscuro
-                ? "javax.swing.plaf.nimbus.NimbusLookAndFeel"
-                : UIManager.getSystemLookAndFeelClassName();
-            UIManager.setLookAndFeel(laf);
-            SwingUtilities.updateComponentTreeUI(vista);
-        } catch (Exception ex) {
-            System.err.println("Error al aplicar tema: " + ex.getMessage());
-        }
+        // El tema de Matchwear cambia los colores de todas las ventanas abiertas
+        view.ui.Tema.setOscuro(oscuro);
     }
 }

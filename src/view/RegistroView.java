@@ -1,15 +1,20 @@
 package view;
 
 import controller.RegistroController;
+import view.ui.Boton;
+import view.ui.Campos;
+import view.ui.Iconos;
+import view.ui.Paneles;
+import view.ui.Paneles.Estilo;
 
 import javax.swing.*;
 import java.awt.*;
 
 
- // Ventana de Registro dinámico.
- // Muestra u oculta campos según el rol seleccionado en el JComboBox.
+ // Ventana de Registro de Matchwear.
+ // Muestra u oculta campos según el rol seleccionado.
  // La lógica de inserción la gestiona RegistroController.
- 
+
 public class RegistroView extends JFrame {
 
     // Campos comunes
@@ -46,92 +51,120 @@ public class RegistroView extends JFrame {
     }
 
     private void initComponentes() {
-        setTitle("Tienda Fútbol — Registro");
+        setTitle("Matchwear: crear cuenta");
+        setIconImage(Iconos.imagenLogo(64));
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-        setSize(460, 580);
+        setSize(680, 720);
+        setMinimumSize(new Dimension(600, 560));
         setLocationRelativeTo(null);
-        setResizable(false);
 
-        JPanel panel = new JPanel(new GridBagLayout());
-        panel.setBorder(BorderFactory.createEmptyBorder(15, 40, 15, 40));
-        GridBagConstraints gbc = new GridBagConstraints();
-        gbc.fill      = GridBagConstraints.HORIZONTAL;
-        gbc.insets    = new Insets(4, 0, 4, 0);
-        gbc.gridwidth = GridBagConstraints.REMAINDER;
+        JPanel raiz = new Paneles.Panel(new BorderLayout(), Paneles.Fondo.FONDO);
+        raiz.setBorder(BorderFactory.createEmptyBorder(24, 32, 24, 32));
 
-        // Título
-        JLabel lblTitulo = new JLabel("Registro de Usuario", SwingConstants.CENTER);
-        lblTitulo.setFont(new Font("Arial", Font.BOLD, 18));
-        panel.add(lblTitulo, gbc);
+        // Cabecera: marca + título
+        JPanel cabecera = new JPanel(new GridLayout(0, 1, 0, 4));
+        cabecera.setOpaque(false);
+        cabecera.setBorder(BorderFactory.createEmptyBorder(0, 4, 18, 4));
+        cabecera.add(Iconos.marca(28, 18, null));
+        cabecera.add(new Paneles.Texto("Crear cuenta", Estilo.TITULO));
+        cabecera.add(new Paneles.Texto("Los clientes compran; los empleados gestionan la tienda.", Estilo.SUAVE));
+        raiz.add(cabecera, BorderLayout.NORTH);
 
-        // Selector de rol — va primero para que el Controller
-        // pueda mostrar/ocultar campos al cambiar la selección
-        panel.add(new JLabel("Rol:"), gbc);
-        cmbRol = new JComboBox<>(new String[]{"CLIENTE", "EMPLEADO"});
-        panel.add(cmbRol, gbc);
+        // Tarjeta con el formulario a dos columnas
+        Paneles.Tarjeta tarjeta = new Paneles.Tarjeta(new GridBagLayout());
+        tarjeta.setBorder(BorderFactory.createEmptyBorder(22, 22, 22, 22));
 
-        // Campos comunes
-        panel.add(new JLabel("Username:"), gbc);
-        txtUsername = new JTextField(); panel.add(txtUsername, gbc);
+        cmbRol = Campos.desplegable(new String[]{"CLIENTE", "EMPLEADO"});
+        txtUsername  = new Campos.Texto("nombre de usuario");
+        txtPassword  = new Campos.Clave("mínimo 6 caracteres");
+        txtEmail     = new Campos.Texto("correo@ejemplo.com");
+        txtNombre    = new Campos.Texto("Nombre");
+        txtApellidos = new Campos.Texto("Apellidos");
+        txtDni       = new Campos.Texto("12345678A");
 
-        panel.add(new JLabel("Contraseña:"), gbc);
-        txtPassword = new JPasswordField(); panel.add(txtPassword, gbc);
+        txtDireccion = new Campos.Texto("Calle, número, ciudad");
+        txtTelefono  = new Campos.Texto("600 000 000");
+        txtPuesto    = new Campos.Texto("Dependiente, encargado…");
+        txtFecha     = new Campos.Texto("AAAA-MM-DD");
 
-        panel.add(new JLabel("Email:"), gbc);
-        txtEmail = new JTextField(); panel.add(txtEmail, gbc);
+        lblDireccion = etiqueta("Dirección de envío");
+        lblTelefono  = etiqueta("Teléfono");
+        lblPuesto    = etiqueta("Puesto");
+        lblFecha     = etiqueta("Fecha de contratación");
 
-        panel.add(new JLabel("Nombre:"), gbc);
-        txtNombre = new JTextField(); panel.add(txtNombre, gbc);
-
-        panel.add(new JLabel("Apellidos:"), gbc);
-        txtApellidos = new JTextField(); panel.add(txtApellidos, gbc);
-
-        panel.add(new JLabel("DNI:"), gbc);
-        txtDni = new JTextField(); panel.add(txtDni, gbc);
-
-        // Campos de Cliente
-        lblDireccion = new JLabel("Dirección de envío:");
-        txtDireccion = new JTextField();
-        lblTelefono  = new JLabel("Teléfono:");
-        txtTelefono  = new JTextField();
-        panel.add(lblDireccion, gbc);
-        panel.add(txtDireccion, gbc);
-        panel.add(lblTelefono,  gbc);
-        panel.add(txtTelefono,  gbc);
-
-        // Campos de Empleado (ocultos por defecto) 
-        lblPuesto = new JLabel("Puesto:");
-        txtPuesto = new JTextField();
-        lblFecha  = new JLabel("Fecha contratación (YYYY-MM-DD):");
-        txtFecha  = new JTextField();
-        panel.add(lblPuesto, gbc);
-        panel.add(txtPuesto, gbc);
-        panel.add(lblFecha,  gbc);
-        panel.add(txtFecha,  gbc);
-
-        // Ocultamos los de Empleado al inicio
-        setVisibleCamposEmpleado(false);
+        int fila = 0;
+        fila = par(tarjeta, fila, etiqueta("Rol"), cmbRol, null, null);
+        fila = par(tarjeta, fila, etiqueta("Usuario"), txtUsername, etiqueta("Contraseña"), txtPassword);
+        fila = par(tarjeta, fila, etiqueta("Nombre"), txtNombre, etiqueta("Apellidos"), txtApellidos);
+        fila = par(tarjeta, fila, etiqueta("Email"), txtEmail, etiqueta("DNI"), txtDni);
+        fila = par(tarjeta, fila, lblDireccion, txtDireccion, lblTelefono, txtTelefono);
+        fila = par(tarjeta, fila, lblPuesto, txtPuesto, lblFecha, txtFecha);
 
         // Mensaje de feedback
-        lblMensaje = new JLabel("", SwingConstants.CENTER);
-        lblMensaje.setFont(new Font("Arial", Font.PLAIN, 11));
-        panel.add(lblMensaje, gbc);
+        lblMensaje = new JLabel(" ");
+        lblMensaje.setFont(view.ui.Tema.fuente(Font.BOLD, 13));
+        GridBagConstraints gbc = base(0, fila++);
+        gbc.gridwidth = 2;
+        gbc.insets = new Insets(4, 0, 0, 0);
+        tarjeta.add(lblMensaje, gbc);
+
+        // Empuja el contenido hacia arriba cuando sobran filas
+        gbc = base(0, fila);
+        gbc.gridwidth = 2;
+        gbc.weighty = 1;
+        tarjeta.add(Box.createVerticalGlue(), gbc);
+
+        JScrollPane scroll = Paneles.scroll(tarjeta);
+        raiz.add(scroll, BorderLayout.CENTER);
 
         // Botones
-        JPanel panelBotones = new JPanel(new GridLayout(1, 2, 10, 0));
-        btnVolver  = new JButton("← Volver");
-        btnGuardar = new JButton("Registrar");
-        btnGuardar.setBackground(new Color(34, 139, 34));
-        btnGuardar.setForeground(Color.WHITE);
-        btnGuardar.setFocusPainted(false);
-        panelBotones.add(btnVolver);
-        panelBotones.add(btnGuardar);
-        panel.add(panelBotones, gbc);
+        JPanel botones = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0));
+        botones.setOpaque(false);
+        botones.setBorder(BorderFactory.createEmptyBorder(18, 0, 0, 0));
+        btnVolver  = new Boton("Volver al inicio de sesión", Boton.Variante.SECUNDARIO);
+        btnGuardar = new Boton("Crear cuenta", Boton.Variante.PRIMARIO);
+        botones.add(btnVolver);
+        botones.add(btnGuardar);
+        raiz.add(botones, BorderLayout.SOUTH);
 
-        JScrollPane scroll = new JScrollPane(panel);
-        scroll.setBorder(null);
-        add(scroll);
+        setContentPane(raiz);
+
+        // Los campos de Empleado empiezan ocultos
+        setVisibleCamposEmpleado(false);
         setVisible(true);
+    }
+
+    private static JLabel etiqueta(String texto) {
+        return new Paneles.Texto(texto, Estilo.ETIQUETA);
+    }
+
+    private static GridBagConstraints base(int x, int y) {
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.gridx = x;
+        gbc.gridy = y;
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        gbc.weightx = 1;
+        gbc.anchor = GridBagConstraints.NORTHWEST;
+        return gbc;
+    }
+
+    // Añade una fila con dos pares etiqueta + campo (el segundo es opcional)
+    private static int par(JPanel p, int fila, JLabel l1, JComponent c1, JLabel l2, JComponent c2) {
+        GridBagConstraints gbc = base(0, fila);
+        gbc.insets = new Insets(0, 0, 6, l2 != null ? 8 : 0);
+        p.add(l1, gbc);
+        gbc = base(0, fila + 1);
+        gbc.insets = new Insets(0, 0, 16, l2 != null ? 8 : 0);
+        p.add(c1, gbc);
+        if (l2 != null) {
+            gbc = base(1, fila);
+            gbc.insets = new Insets(0, 8, 6, 0);
+            p.add(l2, gbc);
+            gbc = base(1, fila + 1);
+            gbc.insets = new Insets(0, 8, 16, 0);
+            p.add(c2, gbc);
+        }
+        return fila + 2;
     }
 
     // Control de visibilidad dinámica
@@ -154,7 +187,7 @@ public class RegistroView extends JFrame {
         repaint();
     }
 
-    
+
     // Getters que usa el Controller
 
     public String getRol()           { return (String) cmbRol.getSelectedItem(); }
@@ -174,7 +207,7 @@ public class RegistroView extends JFrame {
     public JButton getBtnVolver()         { return btnVolver; }
 
     public void mostrarMensaje(String msg, boolean esError) {
-        lblMensaje.setForeground(esError ? Color.RED : new Color(34, 139, 34));
+        lblMensaje.setForeground(esError ? view.ui.Tema.c().rojo() : view.ui.Tema.c().primario());
         lblMensaje.setText(msg);
     }
 
@@ -189,6 +222,6 @@ public class RegistroView extends JFrame {
         txtTelefono.setText("");
         txtPuesto.setText("");
         txtFecha.setText("");
-        lblMensaje.setText("");
+        lblMensaje.setText(" ");
     }
 }

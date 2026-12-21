@@ -1,0 +1,12 @@
+# Datos locales de MySQL (no deben subirse)
+mysql_data/
+
+# Compilados
+*.class
+out/
+bin/
+build/
+
+# Sistema
+.DS_Store
+Thumbs.db

@@ -7,8 +7,6 @@ import view.LoginView;
 import view.RegistroView;
 import view.DashboardView;
 
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
 
 /*
  * Controlador de la ventana de Login.
@@ -35,12 +33,9 @@ public class LoginController {
         vista.getBtnEntrar().getRootPane().setDefaultButton(vista.getBtnEntrar());
 
         // Enlace a Registro
-        vista.getLblRegistro().addMouseListener(new MouseAdapter() {
-            @Override
-            public void mouseClicked(MouseEvent e) {
-                vista.dispose();
-                new RegistroView();
-            }
+        vista.getLblRegistro().addActionListener(e -> {
+            vista.dispose();
+            new RegistroView();
         });
     }
 
